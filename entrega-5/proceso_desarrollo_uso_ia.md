@@ -25,3 +25,14 @@ Los textos cumplen tres funciones:
 1. Contextualizan los datos antes de presentar las visualizaciones.
 2. Destacan los hallazgos más relevantes para orientar la lectura.
 3. Conectan cada dimensión con la pregunta general de la investigación.
+
+## Declaración uso de IA
+Utilizamos las herramientas de Google Colab con el apoyo de Gemini sugerido para reparar errores, además del apoyo de Claude para revisar códigos y Google IA (AI Studio) para realizar el vibe coding practicado en clases. 
+
+## Tabla de aportes
+
+| **Elemento**    | Trinidad Jara | Juan Pablo Rubio |
+|-----------------|---------------|------------------|
+| Historia        | Sí            | Sí               |
+| Estética        | Sí            | Sí               |
+| Visualizaciones | Sí            | Sí               |
