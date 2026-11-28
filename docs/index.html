@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Factor Hincha — La gente (se) cuenta</title>
+  <meta name="description" content="Historia visual interactiva sobre la asistencia a los estadios en Chile (2024 y 2025): programación, horarios, precios y resultados." />
+  <meta property="og:title" content="Factor Hincha" />
+  <meta property="og:description" content="¿De qué depende que los hinchas vayan al estadio? Análisis de los 3 equipos con mayor convocatoria en Chile (2024–2025)." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/telegraf" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./app.js" defer></script>
+</head>
+<body>
+
+  <!-- Barra compacta superior en móviles -->
+  <div class="mobile-progress-bar" aria-live="polite">
+    <span class="mobile-brand">FACTOR HINCHA</span>
+    <span class="mobile-clock" id="mobile-clock">0'</span>
+    <div class="mobile-progress-track">
+      <div class="mobile-progress-fill" id="mobile-progress-fill"></div>
+    </div>
+  </div>
+
+  <!-- Barra vertical lateral + cronómetro de partido (0' a 90+8') -->
+  <aside class="match-rail" aria-label="Progreso de lectura en minutos de partido">
+    <div class="clock-scoreboard" aria-live="polite">
+      <span class="clock-phase" id="clock-phase">1T · INICIO</span>
+      <span class="clock-minute" id="clock-minute">0'</span>
+    </div>
+    <div class="rail-track-wrap">
+      <div class="rail-fill" id="rail-fill"></div>
+      <div class="rail-thumb" id="rail-thumb"></div>
+      <button type="button" class="rail-tick" style="top: 0%;" data-scroll="0">0'</button>
+      <button type="button" class="rail-tick" style="top: 48%;" data-scroll="0.48">45'</button>
+      <button type="button" class="rail-tick" style="top: 90%;" data-scroll="0.90">90'</button>
+      <button type="button" class="rail-tick" style="top: 100%;" data-scroll="1">90+8'</button>
+    </div>
+  </aside>
+
+  <main class="story-shell">
+
+    <!-- 1. APERTURA DE LA HISTORIA -->
+    <header class="hero-opening" id="inicio">
+      <div class="title-lockup">
+        <span class="title-oval-word">FACTOR</span>
+        <h1 class="title-second-word">HINCHA</h1>
+      </div>
+
+      <p class="hero-subtitle-sketch">La gente (se) cuenta</p>
+
+      <div class="opening-column">
+        <p class="opening-lead">
+          Ir al estadio es una de las actividades recreativas que mueve más masas a lo largo del mundo
+        </p>
+
+        <p class="solitary-pero">pero...</p>
+
+        <p class="big-question">
+          ¿De qué depende que los hinchas vayan al estadio? para eso analizamos la asistencia de los
+          <span class="accent-teams">3 equipos con mayor convocatoria en Chile</span>
+        </p>
+      </div>
+
+      <div class="opening-post-question">
+        <h2 class="programming-subtitle" id="programacion">¿Depende de la programación?</h2>
+        <p class="section-deck">
+          Antes de mirar las gradas, analizamos la logística de programación de los partidos de local de Colo-Colo, Universidad de Chile y Universidad Católica en 2024 y 2025 por separado: fechas, horarios de inicio, recintos, tipo de día y aforo autorizado (sin incluir asistencia ni precio).
+        </p>
+      </div>
+    </header>
+
+    <!-- 2. GRAFICOS DE PROGRAMACION (2024 Y 2025 SEPARADOS) + CRONICA 2024 Y 2025 -->
+    <section aria-labelledby="programacion">
+
+      <!-- GRAFICO 2024 -->
+      <article class="chart-panel" id="panel-prog-2024">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title">Logística de programación — Temporada 2024</h3>
+            <p class="chart-meta">45 partidos de local · Fecha 1 a Fecha 30 · Eje vertical: Hora de inicio (hrs)</p>
+          </div>
+          <div class="segmented-group" role="group" aria-label="Filtrar equipo 2024">
+            <button type="button" class="seg-btn active" data-year="2024" data-team="Todos">Todos</button>
+            <button type="button" class="seg-btn" data-year="2024" data-team="Colo-Colo">Colo-Colo</button>
+            <button type="button" class="seg-btn" data-year="2024" data-team="Universidad de Chile">U. de Chile</button>
+            <button type="button" class="seg-btn" data-year="2024" data-team="Universidad Católica">U. Católica</button>
+          </div>
+        </div>
+
+        <div class="legend-inline">
+          <span class="legend-item"><span class="swatch-dot swatch-dot--colo"></span> Colo-Colo</span>
+          <span class="legend-item"><span class="swatch-dot swatch-dot--uch"></span> Universidad de Chile</span>
+          <span class="legend-item"><span class="swatch-dot swatch-dot--uc"></span> Universidad Católica</span>
+          <span class="legend-item"><span class="swatch-dot swatch-dot--weekend"></span> Fin de semana</span>
+          <span class="legend-item"><span class="swatch-diamond"></span> Día de semana</span>
+          <span class="legend-item"><span class="swatch-ring"></span> Clásico</span>
+        </div>
+
+        <div class="svg-scroll-wrap">
+          <div id="altair-prog-2024" role="img" aria-label="Gráfico de dispersión de los 45 partidos de local de 2024: fecha y hora de inicio, por equipo, con tamaño según aforo autorizado"></div>
+          <svg id="svg-prog-2024" class="chart-svg" viewBox="0 0 960 440" style="display:none" aria-hidden="true"></svg>
+        </div>
+
+        <div class="inspector-box" id="inspector-2024" aria-live="polite">
+          <div><span class="inspector-label">Selecciona un partido en el gráfico 2024</span><span class="inspector-val">Haz clic o pasa el cursor sobre cualquier punto</span></div>
+        </div>
+
+        <div class="summary-grid-3" id="summary-2024"></div>
+      </article>
+
+      <!-- GRAFICO 2025 -->
+      <article class="chart-panel" id="panel-prog-2025">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title">Logística de programación — Temporada 2025</h3>
+            <p class="chart-meta">44 partidos de local · Fecha 1 a Fecha 30 · Eje vertical: Hora programada (hrs) y P/D</p>
+          </div>
+          <div class="segmented-group" role="group" aria-label="Filtrar equipo 2025">
+            <button type="button" class="seg-btn active" data-year="2025" data-team="Todos">Todos</button>
+            <button type="button" class="seg-btn" data-year="2025" data-team="Colo-Colo">Colo-Colo</button>
+            <button type="button" class="seg-btn" data-year="2025" data-team="Universidad de Chile">U. de Chile</button>
+            <button type="button" class="seg-btn" data-year="2025" data-team="Universidad Católica">U. Católica</button>
+          </div>
+        </div>
+
+        <div class="legend-inline">
+          <span class="legend-item"><span class="swatch-dot swatch-dot--colo"></span> Colo-Colo</span>
+          <span class="legend-item"><span class="swatch-dot swatch-dot--uch"></span> Universidad de Chile</span>
+          <span class="legend-item"><span class="swatch-dot swatch-dot--uc"></span> Universidad Católica</span>
+          <span class="legend-item"><span class="swatch-dot swatch-dot--weekend"></span> Fin de semana</span>
+          <span class="legend-item"><span class="swatch-diamond"></span> Día de semana</span>
+          <span class="legend-item"><span class="swatch-ring"></span> Clásico</span>
+        </div>
+
+        <div class="svg-scroll-wrap">
+          <div id="altair-prog-2025" role="img" aria-label="Gráfico de dispersión de los 44 partidos de local de 2025: fecha y hora programada, por equipo, con tamaño según aforo autorizado"></div>
+          <svg id="svg-prog-2025" class="chart-svg" viewBox="0 0 960 440" style="display:none" aria-hidden="true"></svg>
+        </div>
+
+        <div class="inspector-box" id="inspector-2025" aria-live="polite">
+          <div><span class="inspector-label">Selecciona un partido en el gráfico 2025</span><span class="inspector-val">Haz clic o pasa el cursor sobre cualquier punto</span></div>
+        </div>
+
+        <div class="summary-grid-2" id="summary-2025"></div>
+      </article>
+
+      <!-- CRONICA INTEGRADA (2024 Y 2025 EN CONJUNTO) -->
+      <article class="chronicle-block" id="cronica">
+        <h2 class="chronicle-title">¿Cuándo y contra quién juegan los grandes de Santiago?</h2>
+
+        <div class="chronicle-prose">
+          <p>
+            Cuando se habla de estadios con espacios vacíos en el fútbol chileno, la primera sospecha suele ser el precio de las entradas. Pero antes de llegar a esa discusión conviene mirar algo más básico: cuándo y contra quién se programan los partidos.
+          </p>
+
+          <h3 class="chronicle-subhead">Los clásicos tienen su propia ventana</h3>
+          <p>
+            En <strong>2024</strong>, los seis clásicos del año se jugaron en fin de semana, entre las 15:00 y las 18:00. Ninguno fue de noche y ninguno cayó entre lunes y viernes. Es la ventana más habitual del campeonato: 37 de los 45 partidos fueron en sábado o domingo, y el horario más repetido fue las 17:30, con 16 partidos.
+          </p>
+          <p>
+            En <strong>2025</strong>, ese resguardo se mantuvo casi intacto: cinco de los seis clásicos volvieron a programarse en sábado o domingo en horario diurno o de tarde (12:30, 15:00 y el duelo de la UC ante Colo-Colo en domingo con hora P/D), con la única excepción del cruce entre la U y la Católica disputado un viernes a las 17:30. En el total anual bajaron los fines de semana (29 de 44 partidos), mientras las 15:00 y las 18:00 lideraron con 10 partidos cada una.
+          </p>
+
+          <h3 class="chronicle-subhead">La noche y la semana, para los demás</h3>
+          <p>
+            En el otro extremo, en <strong>2024</strong> 11 partidos comenzaron a las 19:00 o más tarde y 8 se jugaron de lunes a viernes. Ningún clásico está entre ellos. De hecho, seis de los ocho partidos de semana fueron, además, de noche. Los rivales de esas jornadas fueron Cobreloa, Cobresal, Ñublense, Everton, Audax Italiano, Palestino, Unión Española y Deportes Copiapó.
+          </p>
+          <p>
+            Para <strong>2025</strong>, los partidos en días laborales casi se duplicaron: <strong>15 encuentros se programaron entre lunes y viernes</strong> y <strong>10 comenzaron a las 19:00 o más tarde</strong> (cuatro de ellos combinaron semana y noche). Allí aparecieron duelos ante O'Higgins, Everton, Palestino, Coquimbo Unido, Ñublense, Cobresal, Deportes Iquique, Deportes Limache, Deportes La Serena, Unión Española y Audax Italiano.
+          </p>
+
+          <h3 class="chronicle-subhead">No todos cargan con lo mismo</h3>
+          <p>
+            La carga no se reparte por igual. En <strong>2024</strong>, la Católica jugó 6 de sus 15 partidos de local a las 19:00 o más tarde y 4 de ellos entre semana. Colo-Colo, en cambio, jugó 14 de 15 en fin de semana, 11 de ellos en domingo, y solo tres de noche. La U quedó en un punto intermedio: dos partidos nocturnos y tres entre semana.
+          </p>
+          <p>
+            En <strong>2025</strong> el mapa se invirtió: Colo-Colo pasó a disputar 6 de sus 14 duelos de local entre semana y 4 de noche; la U subió también a 6 partidos de lunes a viernes (2 nocturnos); mientras que la Católica bajó a 3 compromisos entre semana, manteniendo 4 en horario nocturno.
+          </p>
+
+          <h3 class="chronicle-subhead">El aforo también cuenta algo</h3>
+          <p>
+            El tamaño de los puntos depende primero del estadio: en <strong>2024</strong> el promedio autorizado fue de unas 40.800 personas en el Nacional, 34.067 en el Monumental y 12.200 en Santa Laura (la Católica jugó además un partido en La Florida, con 9.000). Dentro de cada equipo en 2024, los clásicos tuvieron en promedio un aforo mayor que los partidos regulares: 45.000 contra 40.154 en la U, 15.000 contra 11.538 en la Católica y 37.000 contra 33.615 en Colo-Colo. Pero no siempre fue así: el clásico de Colo-Colo con la U de marzo tuvo un aforo de 32.000, por debajo del promedio de los partidos regulares en el Monumental.
+          </p>
+          <p>
+            En <strong>2025</strong>, el regreso de Universidad Católica a San Carlos de Apoquindo elevó su techo de 12.000 a 20.000 personas (promediando 18.400 en el año), mientras el Nacional promedió 40.933 y el Monumental 36.214. En esa temporada, los clásicos no superaron a los partidos regulares en aforo autorizado (40.000 en la U, 35.000 en Colo-Colo y 12.000–20.000 en la UC), porque los máximos de 42.000 a 45.000 se habilitaron también frente a otros rivales de alta convocatoria.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- 3. FACTOR HORARIO Y RELOJ DESPERTADOR SINCRONIZADO CON SCROLL -->
+    <section class="story-section" id="hora">
+      <h2 class="section-heading">¿A qué hora suena el pitazo?</h2>
+      <p class="section-deck">
+        No es lo mismo llegar al estadio un domingo a las 15:00 hrs que salir un lunes o miércoles a las 22:30 hrs. A medida que avanzas con el scroll, el despertador recorre toda la franja horaria del campeonato, desde las 12:30 hasta las 20:30 hrs.
+      </p>
+
+      <div class="clock-split">
+        <div class="alarm-stage">
+          <svg class="alarm-svg alarm-ringing" id="alarm-clock-svg" viewBox="0 0 160 160" aria-label="Reloj despertador animado sincronizado con el scroll">
+            <g class="alarm-body">
+              <line x1="46" y1="132" x2="36" y2="148" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+              <line x1="114" y1="132" x2="124" y2="148" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+              <g class="alarm-bell-left">
+                <path d="M26 52 C20 32, 42 18, 58 30 Z" fill="#ffd21f" stroke="#ffffff" stroke-width="2" />
+              </g>
+              <g class="alarm-bell-right">
+                <path d="M134 52 C140 32, 118 18, 102 30 Z" fill="#ffd21f" stroke="#ffffff" stroke-width="2" />
+              </g>
+              <g class="alarm-hammer">
+                <line x1="80" y1="44" x2="80" y2="24" stroke="#D62828" stroke-width="3.5" stroke-linecap="round" />
+                <circle cx="80" cy="22" r="5" fill="#D62828" />
+              </g>
+              <circle cx="80" cy="88" r="50" fill="#0d0d0d" stroke="#83a426" stroke-width="4.5" />
+              <circle cx="80" cy="88" r="43" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
+              <line x1="80" y1="48" x2="80" y2="54" stroke="#ffffff" stroke-width="2.5" />
+              <line x1="80" y1="122" x2="80" y2="128" stroke="#ffffff" stroke-width="2.5" />
+              <line x1="40" y1="88" x2="46" y2="88" stroke="#ffffff" stroke-width="2.5" />
+              <line x1="114" y1="88" x2="120" y2="88" stroke="#ffffff" stroke-width="2.5" />
+              <line id="alarm-hour-hand" x1="80" y1="88" x2="80" y2="63" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+              <line id="alarm-min-hand" x1="80" y1="88" x2="80" y2="54" stroke="#ffd21f" stroke-width="2.5" stroke-linecap="round" />
+              <line id="alarm-sec-hand" x1="80" y1="94" x2="80" y2="50" stroke="#D62828" stroke-width="1.5" stroke-linecap="round" />
+              <circle cx="80" cy="88" r="4.5" fill="#ffffff" />
+            </g>
+          </svg>
+          <div class="alarm-readout" id="alarm-readout">12:30 hrs · Franja tarde</div>
+          <button type="button" class="action-btn" id="toggle-alarm-btn">Detener timbre</button>
+        </div>
+
+        <div class="chart-panel chart-panel--flush">
+          <div class="toolbar-row toolbar-row--compact">
+            <div>
+              <h3 class="chart-title">Distribución horaria: 2024 vs 2025</h3>
+              <p class="chart-meta">Cantidad de partidos por hora exacta programada</p>
+            </div>
+            <div class="segmented-group" role="group" aria-label="Seleccionar año horario">
+              <button type="button" class="seg-btn active" data-hour-view="both">2024 y 2025</button>
+              <button type="button" class="seg-btn" data-hour-view="2024">2024</button>
+              <button type="button" class="seg-btn" data-hour-view="2025">2025</button>
+            </div>
+          </div>
+          <div id="hours-comparison-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ANIMACION ¡GOOOOOOL! Y RESUMEN REAL DE GOLES -->
+    <section class="goal-section" id="gol" aria-label="Animación de gol y balance de goles">
+      <svg class="goal-pitch-lines" viewBox="0 0 1000 320" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="500" y1="0" x2="500" y2="320" stroke="#83a426" stroke-width="2" />
+        <circle cx="500" cy="160" r="82" fill="none" stroke="#83a426" stroke-width="2" />
+        <rect x="0" y="60" width="110" height="200" fill="none" stroke="#83a426" stroke-width="2" />
+        <rect x="890" y="60" width="110" height="200" fill="none" stroke="#83a426" stroke-width="2" />
+      </svg>
+
+      <div class="section-kicker section-kicker--center">
+        <span>Goles en los estadios</span>
+        <span class="sep">·</span>
+        <span>Temporadas 2024 y 2025</span>
+      </div>
+
+      <div class="goal-word-wrap">
+        <h2 class="goal-word" id="goal-word">¡GOOOOOOL!</h2>
+      </div>
+
+      <div class="goal-ball-stage">
+        <svg class="goal-ball-svg" viewBox="0 0 580 120" aria-hidden="true">
+          <path d="M 48 82 Q 260 4 466 36" fill="none" stroke="rgba(255, 210, 31, 0.45)" stroke-width="2.5" stroke-dasharray="6 6" />
+          <path id="goal-net-flash" class="goal-net-flash" d="M 448 16 L 526 16 L 542 104 L 448 104" fill="none" stroke-width="3" />
+          <line x1="468" y1="16" x2="480" y2="104" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" />
+          <line x1="496" y1="16" x2="508" y2="104" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" />
+          <line x1="448" y1="46" x2="531" y2="46" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" />
+          <line x1="448" y1="74" x2="536" y2="74" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" />
+          <g id="goal-ball-group" class="goal-ball-group">
+            <circle cx="0" cy="0" r="16" fill="#ffffff" stroke="#000000" stroke-width="2" />
+            <polygon points="0,-8 7,-2 4,6 -4,6 -7,-2" fill="#000000" />
+            <line x1="0" y1="-8" x2="0" y2="-16" stroke="#000000" stroke-width="1.5" />
+            <line x1="7" y1="-2" x2="15" y2="-4" stroke="#000000" stroke-width="1.5" />
+            <line x1="-7" y1="-2" x2="-15" y2="-4" stroke="#000000" stroke-width="1.5" />
+            <line x1="4" y1="6" x2="9" y2="13" stroke="#000000" stroke-width="1.5" />
+            <line x1="-4" y1="6" x2="-9" y2="13" stroke="#000000" stroke-width="1.5" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="goal-stats-row" id="goal-stats-row"></div>
+
+      <button type="button" class="action-btn primary goal-replay-btn" id="replay-goal-btn">
+        Repetir ¡GOOOOL!
+      </button>
+    </section>
+
+    <!-- 5. FACTOR PRECIO (2024 Y 2025 SEPARADOS) + BILLETES Y MONEDAS -->
+    <section class="story-section price-section" id="precio">
+      <div class="money-layer" id="money-layer" aria-hidden="true"></div>
+
+      <div class="price-content">
+        <div class="toolbar-row">
+          <div>
+            <h2 class="section-heading">¿Cuánto cuesta entrar a la galería?</h2>
+            <p class="section-deck section-deck--flush">
+              Comparamos el valor de la entrada más económica registrada en cada temporada. Separamos 2024 y 2025 para mostrar qué datos están publicados y cómo varían los precios según estadio y rival.
+            </p>
+          </div>
+          <button type="button" class="action-btn" id="toggle-money-btn">Pausar lluvia de dinero</button>
+        </div>
+
+        <div class="toolbar-row toolbar-row--spaced">
+          <div class="segmented-group" role="group" aria-label="Separación de precios 2024 y 2025">
+            <button type="button" class="seg-btn active" data-price-tab="both">Ver 2024 y 2025 juntos</button>
+            <button type="button" class="seg-btn" data-price-tab="2024">Solo 2024</button>
+            <button type="button" class="seg-btn" data-price-tab="2025">Solo 2025</button>
+          </div>
+        </div>
+
+        <div class="dual-season-grid" id="price-grid">
+          <div class="price-card" id="price-card-2024">
+            <div class="chart-header chart-header--tight">
+              <div>
+                <h3 class="chart-title">Precios — Temporada 2024</h3>
+                <p class="chart-meta">Columna: Precio Más Bajo (CLP)</p>
+              </div>
+            </div>
+            <div class="price-empty-state">
+              <p class="price-empty-title">
+                0 de 45 partidos con precio publicado en la base 2024
+              </p>
+              <p class="price-empty-copy">
+                En la tabla de 2024 las columnas <strong>Público Controlado</strong>, <strong>% Ocupación</strong> y <strong>Precio Más Bajo (CLP)</strong> aparecen vacías para Colo-Colo, Universidad de Chile y Universidad Católica. La historia también muestra lo que falta por transparentar para que la gente realmente (se) cuente.
+              </p>
+            </div>
+          </div>
+
+          <div class="price-card" id="price-card-2025">
+            <div class="chart-header chart-header--tight">
+              <div>
+                <h3 class="chart-title">Precios — Temporada 2025</h3>
+                <p class="chart-meta">Precio Más Bajo (CLP) · Colo-Colo, Universidad de Chile y Universidad Católica</p>
+              </div>
+            </div>
+            <div id="price-2025-viz"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ESTADIO, AFORO AUTORIZADO Y RESULTADOS (ORDEN: COLO-COLO, U. DE CHILE, U. CATOLICA) -->
+    <section class="story-section" id="estadio-resultados">
+      <h2 class="section-heading">Estadio, aforo autorizado y resultados en casa</h2>
+      <p class="section-deck">
+        Además de la hora y el precio, el tamaño del recinto autorizado y la campaña deportiva en casa marcan el techo de convocatoria. En 2025 destaca el regreso de Universidad Católica a San Carlos de Apoquindo, pasando de 12.000 a 20.000 personas de aforo autorizado.
+      </p>
+
+      <div class="dual-season-grid">
+        <div class="chart-panel chart-panel--flush">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">Resultados en casa — 2024</h3>
+              <p class="chart-meta">45 partidos · Pasa el cursor sobre cualquier club o barra</p>
+            </div>
+          </div>
+          <div id="results-2024-viz"></div>
+          <div class="inspector-box" id="results-2024-inspector" aria-live="polite"></div>
+        </div>
+
+        <div class="chart-panel chart-panel--flush">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">Resultados en casa — 2025</h3>
+              <p class="chart-meta">44 partidos · Pasa el cursor sobre cualquier club o barra</p>
+            </div>
+          </div>
+          <div id="results-2025-viz"></div>
+          <div class="inspector-box" id="results-2025-inspector" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6B. PUESTA EN COMUN DE TODOS LOS GRAFICOS: RANKING TIPO PODIO -->
+    <section class="story-section" id="puesta-en-comun">
+      <div class="toolbar-row">
+        <div>
+          <h2 class="section-heading">Puesta en común: podio de factores que influyen</h2>
+          <p class="section-deck section-deck--flush">
+            Ordenamos en un podio del 1° al 5° lugar los factores que más condicionan la asistencia al estadio según los datos de aforo, programación, horario, precio mínimo y rendimiento de Colo-Colo, Universidad de Chile y Universidad Católica.
+          </p>
+        </div>
+        <div class="segmented-group" role="group" aria-label="Filtrar temporada de síntesis">
+          <button type="button" class="seg-btn active" data-synthesis-view="all">2024 y 2025 (89)</button>
+          <button type="button" class="seg-btn" data-synthesis-view="2024">2024 (45)</button>
+          <button type="button" class="seg-btn" data-synthesis-view="2025">2025 (44)</button>
+        </div>
+      </div>
+
+      <article class="chart-panel chart-panel--flush">
+        <div class="legend-inline">
+          <span class="legend-item"><span class="swatch-dot swatch-dot--colo"></span> Colo-Colo</span>
+          <span class="legend-item"><span class="swatch-dot swatch-dot--uch"></span> Universidad de Chile</span>
+          <span class="legend-item"><span class="swatch-dot swatch-dot--uc"></span> Universidad Católica</span>
+          <span class="legend-item" style="color: var(--text-subtle);">Pasa el cursor o haz clic en cada lugar del podio para ver el detalle completo</span>
+        </div>
+
+        <div id="synthesis-podium" class="podium-stage" aria-label="Podio de los 3 factores principales"></div>
+        <div id="synthesis-runners" class="podium-runners" aria-label="Factores en 4° y 5° lugar"></div>
+
+        <div class="inspector-box" id="synthesis-inspector" aria-live="polite"></div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- 7. PITAZO FINAL (90+8') E HINCHAS CELEBRANDO -->
+  <section class="finale-section" id="final">
+    <div class="story-shell">
+      <div class="section-kicker">
+        <span>90+8' Tiempo adicionado</span>
+        <span class="sep">·</span>
+        <span>Pitazo final</span>
+      </div>
+      <h2 class="section-heading">¿Qué mueve entonces al hincha al estadio?</h2>
+      <p class="section-deck section-deck--wide">
+        La asistencia no responde a un único botón: depende del cruce entre <strong>programación</strong> (fin de semana vs día laboral y hora de salida), <strong>aforo autorizado por recinto</strong> (de 9.000–12.000 en estadios alternativos a 45.000 en el Nacional), <strong>precio mínimo de entrada</strong> (desde $8.000 CLP hasta $18.000 CLP en duelos clave de 2025) y la <strong>campaña deportiva</strong> en cancha.
+      </p>
+      <div class="finale-actions">
+        <button type="button" class="action-btn primary" id="celebrate-btn">Celebrar pitazo final (90+8')</button>
+      </div>
+    </div>
+
+    <div class="celebration-stage" id="celebration-stage">
+      <canvas class="confetti-canvas" id="confetti-canvas" aria-hidden="true"></canvas>
+      <svg class="crowd-svg" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Hinchas celebrando en la tribuna al final del partido">
+        <rect x="0" y="196" width="1200" height="64" fill="#0c0f08" />
+        <line x1="0" y1="196" x2="1200" y2="196" stroke="#83a426" stroke-width="2" />
+        <line x1="0" y1="226" x2="1200" y2="226" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+        <g id="crowd-layer"></g>
+      </svg>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="story-shell footer-inner">
+      <span>Factor Hincha · La gente (se) cuenta</span>
+      <span>Fuentes: Registros de programación local Temporada 2024 (45 partidos) y Temporada 2025 (44 partidos)</span>
+    </div>
+  </footer>
+
+  <!-- GRÁFICOS ALTAIR / VEGA-LITE 2024 Y 2025 -->
+  <script src="https://cdn.jsdelivr.net/npm/vega@5.30.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5.21.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6.26.0"></script>
+  <script>
+  (function () {
+    var ROWS_2024 = [
+      {"Equipo": "Colo-Colo", "Fecha": "2024-03-03", "Fecha N°": "Fecha 3", "Hora": "18:00", "Hora decimal": 18.0, "Rival": "Huachipato", "Estadio": "Estadio Monumental", "Resultado": "Victoria", "Aforo Autorizado": 32000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Colo-Colo", "Fecha": "2024-03-10", "Fecha N°": "Fecha 4", "Hora": "18:00", "Hora decimal": 18.0, "Rival": "Universidad de Chile", "Estadio": "Estadio Monumental", "Resultado": "Derrota", "Aforo Autorizado": 32000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Clásico"},
+      {"Equipo": "Colo-Colo", "Fecha": "2024-03-30", "Fecha N°": "Fecha 6", "Hora": "18:00", "Hora decimal": 18.0, "Rival": "Everton", "Estadio": "Estadio Monumental", "Resultado": "Victoria", "Aforo Autorizado": 30000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Colo-Colo", "Fecha": "2024-04-15", "Fecha N°": "Fecha 8", "Hora": "20:30", "Hora decimal": 20.5, "Rival": "Cobreloa", "Estadio": "Estadio Monumental", "Resultado": "Derrota", "Aforo Autorizado": 35000, "Día de la semana": "Lunes", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Colo-Colo", "Fecha": "2024-04-28", "Fecha N°": "Fecha 10", "Hora": "18:00", "Hora decimal": 18.0, "Rival": "Unión La Calera", "Estadio": "Estadio Monumental", "Resultado": "Victoria", "Aforo Autorizado": 30000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Colo-Colo", "Fecha": "2024-05-19", "Fecha N°": "Fecha 13", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "Palestino", "Estadio": "Estadio Monumental", "Resultado": "Victoria", "Aforo Autorizado": 35000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Colo-Colo", "Fecha": "2024-06-02", "Fecha N°": "Fecha 15", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "Deportes Copiapó", "Estadio": "Estadio Monumental", "Resultado": "Derrota", "Aforo Autorizado": 30000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Colo-Colo", "Fecha": "2024-07-21", "Fecha N°": "Fecha 16", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "Unión Española", "Estadio": "Estadio Monumental", "Resultado": "Victoria", "Aforo Autorizado": 35000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Colo-Colo", "Fecha": "2024-08-03", "Fecha N°": "Fecha 18", "Hora": "15:00", "Hora decimal": 15.0, "Rival": "O'Higgins", "Estadio": "Estadio Monumental", "Resultado": "Empate", "Aforo Autorizado": 30000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Colo-Colo", "Fecha": "2024-08-18", "Fecha N°": "Fecha 20", "Hora": "15:00", "Hora decimal": 15.0, "Rival": "Coquimbo Unido", "Estadio": "Estadio Monumental", "Resultado": "Victoria", "Aforo Autorizado": 35000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Colo-Colo", "Fecha": "2024-08-25", "Fecha N°": "Fecha 21", "Hora": "15:00", "Hora decimal": 15.0, "Rival": "Everton", "Estadio": "Estadio Monumental", "Resultado": "Victoria", "Aforo Autorizado": 30000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Colo-Colo", "Fecha": "2024-09-15", "Fecha N°": "Fecha 24", "Hora": "15:00", "Hora decimal": 15.0, "Rival": "Universidad Católica", "Estadio": "Estadio Monumental", "Resultado": "Victoria", "Aforo Autorizado": 42000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Clásico"},
+      {"Equipo": "Colo-Colo", "Fecha": "2024-09-28", "Fecha N°": "Fecha 26", "Hora": "20:00", "Hora decimal": 20.0, "Rival": "Cobresal", "Estadio": "Estadio Monumental", "Resultado": "Victoria", "Aforo Autorizado": 35000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Colo-Colo", "Fecha": "2024-10-06", "Fecha N°": "Fecha 27", "Hora": "20:00", "Hora decimal": 20.0, "Rival": "Audax Italiano", "Estadio": "Estadio Monumental", "Resultado": "Victoria", "Aforo Autorizado": 38000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Colo-Colo", "Fecha": "2024-11-03", "Fecha N°": "Fecha 29", "Hora": "18:00", "Hora decimal": 18.0, "Rival": "Deportes Iquique", "Estadio": "Estadio Monumental", "Resultado": "Victoria", "Aforo Autorizado": 42000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad Católica", "Fecha": "2024-02-23", "Fecha N°": "Fecha 2", "Hora": "19:00", "Hora decimal": 19.0, "Rival": "Ñublense", "Estadio": "Estadio Santa Laura", "Resultado": "Derrota", "Aforo Autorizado": 12000, "Día de la semana": "Viernes", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad Católica", "Fecha": "2024-03-11", "Fecha N°": "Fecha 4", "Hora": "19:00", "Hora decimal": 19.0, "Rival": "Everton", "Estadio": "Estadio Santa Laura", "Resultado": "Derrota", "Aforo Autorizado": 12000, "Día de la semana": "Lunes", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad Católica", "Fecha": "2024-03-17", "Fecha N°": "Fecha 5", "Hora": "20:30", "Hora decimal": 20.5, "Rival": "Audax Italiano", "Estadio": "Estadio Santa Laura", "Resultado": "Empate", "Aforo Autorizado": 10000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad Católica", "Fecha": "2024-04-06", "Fecha N°": "Fecha 7", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "Cobresal", "Estadio": "Estadio Santa Laura", "Resultado": "Victoria", "Aforo Autorizado": 12000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad Católica", "Fecha": "2024-04-20", "Fecha N°": "Fecha 9", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "Colo-Colo", "Estadio": "Estadio Santa Laura", "Resultado": "Derrota", "Aforo Autorizado": 15000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Clásico"},
+      {"Equipo": "Universidad Católica", "Fecha": "2024-05-11", "Fecha N°": "Fecha 12", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "O'Higgins", "Estadio": "Estadio Santa Laura", "Resultado": "Victoria", "Aforo Autorizado": 12000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad Católica", "Fecha": "2024-05-25", "Fecha N°": "Fecha 14", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "Cobreloa", "Estadio": "Estadio Santa Laura", "Resultado": "Victoria", "Aforo Autorizado": 13000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad Católica", "Fecha": "2024-07-20", "Fecha N°": "Fecha 16", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "Unión La Calera", "Estadio": "Estadio Santa Laura", "Resultado": "Victoria", "Aforo Autorizado": 12000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad Católica", "Fecha": "2024-08-03", "Fecha N°": "Fecha 18", "Hora": "20:00", "Hora decimal": 20.0, "Rival": "Palestino", "Estadio": "Estadio Santa Laura", "Resultado": "Empate", "Aforo Autorizado": 12000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad Católica", "Fecha": "2024-08-18", "Fecha N°": "Fecha 20", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "Audax Italiano", "Estadio": "Estadio Santa Laura", "Resultado": "Victoria", "Aforo Autorizado": 12000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad Católica", "Fecha": "2024-08-28", "Fecha N°": "Fecha 22", "Hora": "20:30", "Hora decimal": 20.5, "Rival": "Cobresal", "Estadio": "Estadio Santa Laura", "Resultado": "Victoria", "Aforo Autorizado": 10000, "Día de la semana": "Miércoles", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad Católica", "Fecha": "2024-08-31", "Fecha N°": "Fecha 23", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "Deportes Iquique", "Estadio": "Estadio Santa Laura", "Resultado": "Empate", "Aforo Autorizado": 12000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad Católica", "Fecha": "2024-09-25", "Fecha N°": "Fecha 25", "Hora": "20:30", "Hora decimal": 20.5, "Rival": "Deportes Copiapó", "Estadio": "Estadio Bicentenario La Florida", "Resultado": "Victoria", "Aforo Autorizado": 9000, "Día de la semana": "Miércoles", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad Católica", "Fecha": "2024-10-19", "Fecha N°": "Fecha 28", "Hora": "18:00", "Hora decimal": 18.0, "Rival": "Universidad de Chile", "Estadio": "Estadio Santa Laura", "Resultado": "Derrota", "Aforo Autorizado": 15000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Clásico"},
+      {"Equipo": "Universidad Católica", "Fecha": "2024-11-10", "Fecha N°": "Fecha 30", "Hora": "16:00", "Hora decimal": 16.0, "Rival": "Coquimbo Unido", "Estadio": "Estadio Santa Laura", "Resultado": "Derrota", "Aforo Autorizado": 12000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad de Chile", "Fecha": "2024-02-24", "Fecha N°": "Fecha 2", "Hora": "18:00", "Hora decimal": 18.0, "Rival": "Audax Italiano", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 35000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad de Chile", "Fecha": "2024-03-16", "Fecha N°": "Fecha 5", "Hora": "18:00", "Hora decimal": 18.0, "Rival": "O'Higgins", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 35000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad de Chile", "Fecha": "2024-03-25", "Fecha N°": "Fecha 1", "Hora": "19:00", "Hora decimal": 19.0, "Rival": "Cobresal", "Estadio": "Estadio Nacional", "Resultado": "Empate", "Aforo Autorizado": 40000, "Día de la semana": "Lunes", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad de Chile", "Fecha": "2024-04-07", "Fecha N°": "Fecha 7", "Hora": "20:00", "Hora decimal": 20.0, "Rival": "Unión Española", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 40000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad de Chile", "Fecha": "2024-04-14", "Fecha N°": "Fecha 8", "Hora": "12:30", "Hora decimal": 12.5, "Rival": "Coquimbo Unido", "Estadio": "Estadio Nacional", "Resultado": "Empate", "Aforo Autorizado": 45000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad de Chile", "Fecha": "2024-05-05", "Fecha N°": "Fecha 11", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "Deportes Iquique", "Estadio": "Estadio Nacional", "Resultado": "Empate", "Aforo Autorizado": 45000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad de Chile", "Fecha": "2024-05-18", "Fecha N°": "Fecha 13", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "Universidad Católica", "Estadio": "Estadio Nacional", "Resultado": "Derrota", "Aforo Autorizado": 45000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Clásico"},
+      {"Equipo": "Universidad de Chile", "Fecha": "2024-05-26", "Fecha N°": "Fecha 14", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "Ñublense", "Estadio": "Estadio Nacional", "Resultado": "Empate", "Aforo Autorizado": 40000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad de Chile", "Fecha": "2024-07-28", "Fecha N°": "Fecha 17", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "Audax Italiano", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 38000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad de Chile", "Fecha": "2024-08-10", "Fecha N°": "Fecha 19", "Hora": "15:00", "Hora decimal": 15.0, "Rival": "Colo-Colo", "Estadio": "Estadio Nacional", "Resultado": "Empate", "Aforo Autorizado": 45000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Clásico"},
+      {"Equipo": "Universidad de Chile", "Fecha": "2024-08-23", "Fecha N°": "Fecha 21", "Hora": "18:00", "Hora decimal": 18.0, "Rival": "Cobreloa", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 40000, "Día de la semana": "Viernes", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad de Chile", "Fecha": "2024-08-27", "Fecha N°": "Fecha 22", "Hora": "18:00", "Hora decimal": 18.0, "Rival": "Unión Española", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 35000, "Día de la semana": "Martes", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad de Chile", "Fecha": "2024-09-15", "Fecha N°": "Fecha 24", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "Palestino", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 42000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad de Chile", "Fecha": "2024-10-05", "Fecha N°": "Fecha 27", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "Unión La Calera", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 42000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad de Chile", "Fecha": "2024-11-10", "Fecha N°": "Fecha 30", "Hora": "16:00", "Hora decimal": 16.0, "Rival": "Everton", "Estadio": "Estadio Nacional", "Resultado": "Empate", "Aforo Autorizado": 45000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"}
+    ];
+
+    var ROWS_2025 = [
+      {"Equipo": "Colo-Colo", "Fecha": "2025-02-24", "Fecha N°": "Fecha 2", "Hora": "20:00", "Hora decimal": 20.0, "Rival": "O'Higgins", "Estadio": "Estadio Monumental", "Resultado": "Derrota", "Aforo Autorizado": 35000, "Día de la semana": "Lunes", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Colo-Colo", "Fecha": "2025-02-09", "Fecha N°": "Fecha 4", "Hora": "20:30", "Hora decimal": 20.5, "Rival": "Everton", "Estadio": "Estadio Monumental", "Resultado": "Victoria", "Aforo Autorizado": 35000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Colo-Colo", "Fecha": "2025-03-27", "Fecha N°": "Fecha 6", "Hora": "18:15", "Hora decimal": 18.25, "Rival": "Palestino", "Estadio": "Estadio Monumental", "Resultado": "Empate", "Aforo Autorizado": 35000, "Día de la semana": "Jueves", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Colo-Colo", "Fecha": "2025-04-26", "Fecha N°": "Fecha 9", "Hora": "20:00", "Hora decimal": 20.0, "Rival": "Coquimbo Unido", "Estadio": "Estadio Monumental", "Resultado": "Victoria", "Aforo Autorizado": 42000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Colo-Colo", "Fecha": "2025-05-19", "Fecha N°": "Fecha 11", "Hora": "18:00", "Hora decimal": 18.0, "Rival": "Ñublense", "Estadio": "Estadio Monumental", "Resultado": "Empate", "Aforo Autorizado": 35000, "Día de la semana": "Lunes", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Colo-Colo", "Fecha": "2025-05-24", "Fecha N°": "Fecha 12", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "Unión Española", "Estadio": "Estadio Monumental", "Resultado": "Victoria", "Aforo Autorizado": 35000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Colo-Colo", "Fecha": "2025-06-17", "Fecha N°": "Fecha 14", "Hora": "18:00", "Hora decimal": 18.0, "Rival": "Cobresal", "Estadio": "Estadio Monumental", "Resultado": "Victoria", "Aforo Autorizado": 35000, "Día de la semana": "Martes", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Colo-Colo", "Fecha": "2025-07-19", "Fecha N°": "Fecha 16", "Hora": "15:00", "Hora decimal": 15.0, "Rival": "Deportes La Serena", "Estadio": "Estadio Monumental", "Resultado": "Victoria", "Aforo Autorizado": 38000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Colo-Colo", "Fecha": "2025-08-03", "Fecha N°": "Fecha 18", "Hora": "15:00", "Hora decimal": 15.0, "Rival": "Huachipato", "Estadio": "Estadio Monumental", "Resultado": "Empate", "Aforo Autorizado": 42000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Colo-Colo", "Fecha": "2025-08-16", "Fecha N°": "Fecha 20", "Hora": "15:00", "Hora decimal": 15.0, "Rival": "Universidad Católica", "Estadio": "Estadio Monumental", "Resultado": "Derrota", "Aforo Autorizado": 35000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Clásico"},
+      {"Equipo": "Colo-Colo", "Fecha": "2025-08-31", "Fecha N°": "Fecha 22", "Hora": "15:00", "Hora decimal": 15.0, "Rival": "Universidad de Chile", "Estadio": "Estadio Monumental", "Resultado": "Victoria", "Aforo Autorizado": 35000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Clásico"},
+      {"Equipo": "Colo-Colo", "Fecha": "2025-09-26", "Fecha N°": "Fecha 23", "Hora": "19:00", "Hora decimal": 19.0, "Rival": "Deportes Iquique", "Estadio": "Estadio Monumental", "Resultado": "Victoria", "Aforo Autorizado": 35000, "Día de la semana": "Viernes", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Colo-Colo", "Fecha": "2025-10-27", "Fecha N°": "Fecha 25", "Hora": "18:00", "Hora decimal": 18.0, "Rival": "Deportes Limache", "Estadio": "Estadio Monumental", "Resultado": "Empate", "Aforo Autorizado": 35000, "Día de la semana": "Lunes", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Colo-Colo", "Fecha": "2025-12-07", "Fecha N°": "Fecha 30", "Hora": "18:00", "Hora decimal": 18.0, "Rival": "Audax Italiano", "Estadio": "Estadio Monumental", "Resultado": "Derrota", "Aforo Autorizado": 35000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad de Chile", "Fecha": "2025-02-15", "Fecha N°": "Fecha 1", "Hora": "20:30", "Hora decimal": 20.5, "Rival": "Ñublense", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 40000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad de Chile", "Fecha": "2025-02-23", "Fecha N°": "Fecha 2", "Hora": "20:30", "Hora decimal": 20.5, "Rival": "Unión La Calera", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 40000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad de Chile", "Fecha": "2025-07-12", "Fecha N°": "Fecha 7", "Hora": "15:00", "Hora decimal": 15.0, "Rival": "Colo-Colo", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 40000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Clásico"},
+      {"Equipo": "Universidad de Chile", "Fecha": "2025-04-17", "Fecha N°": "Fecha 8", "Hora": "18:00", "Hora decimal": 18.0, "Rival": "Deportes La Serena", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 40000, "Día de la semana": "Jueves", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad de Chile", "Fecha": "2025-05-02", "Fecha N°": "Fecha 10", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "Universidad Católica", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 40000, "Día de la semana": "Viernes", "Tipo de día": "Día de semana", "Tipo de partido": "Clásico"},
+      {"Equipo": "Universidad de Chile", "Fecha": "2025-05-18", "Fecha N°": "Fecha 11", "Hora": "18:30", "Hora decimal": 18.5, "Rival": "Huachipato", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 40000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad de Chile", "Fecha": "2025-05-31", "Fecha N°": "Fecha 13", "Hora": "15:00", "Hora decimal": 15.0, "Rival": "O'Higgins", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 42000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad de Chile", "Fecha": "2025-06-21", "Fecha N°": "Fecha 15", "Hora": "15:00", "Hora decimal": 15.0, "Rival": "Deportes Iquique", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 40000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad de Chile", "Fecha": "2025-08-04", "Fecha N°": "Fecha 18", "Hora": "18:00", "Hora decimal": 18.0, "Rival": "Cobresal", "Estadio": "Estadio Nacional", "Resultado": "Derrota", "Aforo Autorizado": 40000, "Día de la semana": "Lunes", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad de Chile", "Fecha": "2025-08-09", "Fecha N°": "Fecha 19", "Hora": "15:00", "Hora decimal": 15.0, "Rival": "Unión Española", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 45000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad de Chile", "Fecha": "2025-08-17", "Fecha N°": "Fecha 20", "Hora": "12:30", "Hora decimal": 12.5, "Rival": "Audax Italiano", "Estadio": "Estadio Nacional", "Resultado": "Derrota", "Aforo Autorizado": 40000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad de Chile", "Fecha": "2025-11-05", "Fecha N°": "Fecha 21", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "Everton", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 42000, "Día de la semana": "Miércoles", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad de Chile", "Fecha": "2025-10-13", "Fecha N°": "Fecha 24", "Hora": "16:00", "Hora decimal": 16.0, "Rival": "Palestino", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 40000, "Día de la semana": "Lunes", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad de Chile", "Fecha": "2025-11-09", "Fecha N°": "Fecha 27", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "Deportes Limache", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 40000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad de Chile", "Fecha": "2025-12-02", "Fecha N°": "Fecha 29", "Hora": "18:00", "Hora decimal": 18.0, "Rival": "Coquimbo Unido", "Estadio": "Estadio Nacional", "Resultado": "Empate", "Aforo Autorizado": 45000, "Día de la semana": "Martes", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad Católica", "Fecha": "2025-02-17", "Fecha N°": "Fecha 1", "Hora": "18:00", "Hora decimal": 18.0, "Rival": "Audax Italiano", "Estadio": "Estadio Santa Laura", "Resultado": "Victoria", "Aforo Autorizado": 12000, "Día de la semana": "Lunes", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad Católica", "Fecha": "2025-03-01", "Fecha N°": "Fecha 3", "Hora": "18:00", "Hora decimal": 18.0, "Rival": "Deportes Iquique", "Estadio": "Estadio Santa Laura", "Resultado": "Victoria", "Aforo Autorizado": 12000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad Católica", "Fecha": "2025-07-06", "Fecha N°": "Fecha 5", "Hora": "P/D", "Hora decimal": 11.0, "Rival": "Colo-Colo", "Estadio": "Estadio Santa Laura", "Resultado": "Victoria", "Aforo Autorizado": 12000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Clásico"},
+      {"Equipo": "Universidad Católica", "Fecha": "2025-04-19", "Fecha N°": "Fecha 8", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "Deportes Limache", "Estadio": "Estadio San Carlos de Apoquindo", "Resultado": "Victoria", "Aforo Autorizado": 20000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad Católica", "Fecha": "2025-04-25", "Fecha N°": "Fecha 9", "Hora": "20:30", "Hora decimal": 20.5, "Rival": "Everton", "Estadio": "Estadio San Carlos de Apoquindo", "Resultado": "Victoria", "Aforo Autorizado": 20000, "Día de la semana": "Viernes", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad Católica", "Fecha": "2025-05-25", "Fecha N°": "Fecha 12", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "Deportes La Serena", "Estadio": "Estadio San Carlos de Apoquindo", "Resultado": "Derrota", "Aforo Autorizado": 20000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad Católica", "Fecha": "2025-06-14", "Fecha N°": "Fecha 14", "Hora": "15:00", "Hora decimal": 15.0, "Rival": "Huachipato", "Estadio": "Estadio San Carlos de Apoquindo", "Resultado": "Victoria", "Aforo Autorizado": 20000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad Católica", "Fecha": "2025-07-27", "Fecha N°": "Fecha 17", "Hora": "15:00", "Hora decimal": 15.0, "Rival": "Coquimbo Unido", "Estadio": "Estadio San Carlos de Apoquindo", "Resultado": "Derrota", "Aforo Autorizado": 20000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad Católica", "Fecha": "2025-10-09", "Fecha N°": "Fecha 19", "Hora": "20:30", "Hora decimal": 20.5, "Rival": "Ñublense", "Estadio": "Estadio San Carlos de Apoquindo", "Resultado": "Victoria", "Aforo Autorizado": 20000, "Día de la semana": "Jueves", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad Católica", "Fecha": "2025-08-23", "Fecha N°": "Fecha 21", "Hora": "20:00", "Hora decimal": 20.0, "Rival": "Unión Española", "Estadio": "Estadio San Carlos de Apoquindo", "Resultado": "Victoria", "Aforo Autorizado": 20000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad Católica", "Fecha": "2025-08-30", "Fecha N°": "Fecha 22", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "Cobresal", "Estadio": "Estadio San Carlos de Apoquindo", "Resultado": "Victoria", "Aforo Autorizado": 20000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad Católica", "Fecha": "2025-10-26", "Fecha N°": "Fecha 25", "Hora": "12:30", "Hora decimal": 12.5, "Rival": "Universidad de Chile", "Estadio": "Estadio San Carlos de Apoquindo", "Resultado": "Victoria", "Aforo Autorizado": 20000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Clásico"},
+      {"Equipo": "Universidad Católica", "Fecha": "2025-11-02", "Fecha N°": "Fecha 26", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "O'Higgins", "Estadio": "Estadio San Carlos de Apoquindo", "Resultado": "Derrota", "Aforo Autorizado": 20000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad Católica", "Fecha": "2025-11-22", "Fecha N°": "Fecha 28", "Hora": "20:30", "Hora decimal": 20.5, "Rival": "Palestino", "Estadio": "Estadio San Carlos de Apoquindo", "Resultado": "Victoria", "Aforo Autorizado": 20000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
+      {"Equipo": "Universidad Católica", "Fecha": "2025-12-06", "Fecha N°": "Fecha 30", "Hora": "18:00", "Hora decimal": 18.0, "Rival": "Unión La Calera", "Estadio": "Estadio San Carlos de Apoquindo", "Resultado": "Victoria", "Aforo Autorizado": 20000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"}
+    ];
+
+    var BASE_SPEC = {
+      "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+      "background": "transparent",
+      "data": {"values": []},
+      "facet": {
+        "row": {
+          "field": "Equipo",
+          "type": "nominal",
+          "sort": ["Colo-Colo", "Universidad de Chile", "Universidad Católica"],
+          "title": null,
+          "header": {
+            "labelAngle": 0,
+            "labelAlign": "left",
+            "labelFont": "Telegraf, Verdana, sans-serif",
+            "labelFontSize": 13.5,
+            "labelFontWeight": "bold",
+            "labelColor": "#ffffff",
+            "labelPadding": 8
+          }
+        }
+      },
+      "spec": {
+        "width": 640,
+        "height": 130,
+        "mark": {"type": "point", "filled": true, "opacity": 0.92, "cursor": "pointer"},
+        "encoding": {
+          "x": {
+            "field": "Fecha",
+            "type": "temporal",
+            "title": null,
+            "axis": {"format": "%b", "grid": false}
+          },
+          "y": {
+            "field": "Hora decimal",
+            "type": "quantitative",
+            "title": "Hora de inicio",
+            "scale": {"domain": [11.5, 21.5]},
+            "axis": {"values": [12, 14, 16, 18, 20], "labelExpr": "datum.value + ':00'"}
+          },
+          "color": {
+            "field": "Equipo",
+            "type": "nominal",
+            "scale": {
+              "domain": ["Colo-Colo", "Universidad de Chile", "Universidad Católica"],
+              "range": ["#FFFFFF", "#D62828", "#1EAAF1"]
+            },
+            "legend": null
+          },
+          "size": {
+            "field": "Aforo Autorizado",
+            "type": "quantitative",
+            "scale": {"range": [50, 500]},
+            "legend": {
+              "title": "Aforo autorizado",
+              "format": ",.0f",
+              "values": [10000, 20000, 30000, 40000]
+            }
+          },
+          "shape": {
+            "field": "Tipo de día",
+            "type": "nominal",
+            "scale": {
+              "domain": ["Fin de semana", "Día de semana"],
+              "range": ["circle", "diamond"]
+            },
+            "legend": {"title": "Tipo de día"}
+          },
+          "stroke": {
+            "field": "Tipo de partido",
+            "type": "nominal",
+            "scale": {
+              "domain": ["Clásico", "Regular"],
+              "range": ["#FFD21F", "#111111"]
+            },
+            "legend": {"title": "Tipo de partido"}
+          },
+          "strokeWidth": {
+            "field": "Tipo de partido",
+            "type": "nominal",
+            "scale": {
+              "domain": ["Clásico", "Regular"],
+              "range": [3, 1]
+            },
+            "legend": null
+          },
+          "tooltip": [
+            {"field": "Equipo", "type": "nominal"},
+            {"field": "Fecha N°", "type": "nominal"},
+            {"field": "Rival", "type": "nominal"},
+            {"field": "Fecha", "type": "temporal", "format": "%d/%m/%Y"},
+            {"field": "Día de la semana", "type": "nominal", "title": "Día"},
+            {"field": "Hora", "type": "nominal"},
+            {"field": "Estadio", "type": "nominal"},
+            {"field": "Aforo Autorizado", "type": "quantitative", "format": ",.0f", "title": "Aforo"},
+            {"field": "Tipo de partido", "type": "nominal", "title": "Tipo"}
+          ]
+        }
+      },
+      "config": {
+        "font": "Verdana, sans-serif",
+        "view": {
+          "stroke": "rgba(255,255,255,0.16)",
+          "fill": "rgba(255,255,255,0.025)",
+          "cornerRadius": 6
+        },
+        "axis": {
+          "labelFont": "Verdana, sans-serif",
+          "titleFont": "Verdana, sans-serif",
+          "labelFontSize": 11,
+          "titleFontSize": 11,
+          "labelColor": "rgba(255,255,255,0.78)",
+          "titleColor": "rgba(255,255,255,0.85)",
+          "gridColor": "rgba(255,255,255,0.10)",
+          "domainColor": "rgba(255,255,255,0.32)",
+          "tickColor": "rgba(255,255,255,0.32)"
+        },
+        "legend": {
+          "labelFont": "Verdana, sans-serif",
+          "titleFont": "Telegraf, Verdana, sans-serif",
+          "labelFontSize": 11.5,
+          "titleFontSize": 12,
+          "labelColor": "rgba(255,255,255,0.82)",
+          "titleColor": "#ffffff",
+          "symbolStrokeColor": "#ffffff"
+        }
+      }
+    };
+
+    function mountAltairYear(year, rows) {
+      var el = document.getElementById('altair-prog-' + year);
+      var fallbackSvg = document.getElementById('svg-prog-' + year);
+      var inspectorId = 'inspector-' + year;
+
+      function showFallback() {
+        if (el) el.style.display = 'none';
+        if (fallbackSvg) {
+          fallbackSvg.style.display = 'block';
+          fallbackSvg.removeAttribute('aria-hidden');
+        }
+      }
+
+      function updateInspectorFromDatum(r) {
+        if (!r || !r.Rival) return;
+        var box = document.getElementById(inspectorId);
+        if (!box) return;
+        var fechaStr = typeof r.Fecha === 'string' && r.Fecha.length >= 10
+          ? r.Fecha.slice(8, 10) + '/' + r.Fecha.slice(5, 7) + '/' + r.Fecha.slice(0, 4)
+          : '';
+        var horaTxt = r.Hora === 'P/D' ? 'P/D (Por definir)' : (r.Hora + ' hrs');
+        box.innerHTML =
+          '<div><span class="inspector-label">Equipo</span><span class="inspector-val">' + r.Equipo + '</span></div>' +
+          '<div><span class="inspector-label">Fecha N° / Rival</span><span class="inspector-val">' + r['Fecha N°'] + ' vs ' + r.Rival + '</span></div>' +
+          '<div><span class="inspector-label">Fecha</span><span class="inspector-val">' + r['Día de la semana'] + ' ' + fechaStr + '</span></div>' +
+          '<div><span class="inspector-label">Hora</span><span class="inspector-val">' + horaTxt + '</span></div>' +
+          '<div><span class="inspector-label">Estadio</span><span class="inspector-val">' + r.Estadio + '</span></div>' +
+          '<div><span class="inspector-label">Aforo Autorizado</span><span class="inspector-val">' + Number(r['Aforo Autorizado']).toLocaleString('es-CL') + ' personas</span></div>' +
+          '<div><span class="inspector-label">Tipo de partido</span><span class="inspector-val">' + r['Tipo de partido'] + ' (' + r['Tipo de día'] + ')</span></div>';
+      }
+
+      function render(team) {
+        if (typeof vegaEmbed !== 'function') {
+          showFallback();
+          return;
+        }
+        var s = JSON.parse(JSON.stringify(BASE_SPEC));
+        s.data.values = rows.filter(function (r) {
+          return team === 'Todos' || r.Equipo === team;
+        });
+        if (year === 2025) {
+          s.spec.encoding.y.scale.domain = [10.5, 21.5];
+          s.spec.encoding.y.axis.values = [11, 12, 14, 16, 18, 20];
+          s.spec.encoding.y.axis.labelExpr = "datum.value === 11 ? 'P/D' : datum.value + ':00'";
+        }
+        vegaEmbed(el, s, { actions: false, renderer: 'svg' }).then(function (res) {
+          var onEvent = function (e, item) {
+            if (item && item.datum && item.datum.Rival) {
+              updateInspectorFromDatum(item.datum);
+            }
+          };
+          res.view.addEventListener('click', onEvent);
+          res.view.addEventListener('mouseover', onEvent);
+        }).catch(function () {
+          showFallback();
+        });
+      }
+
+      render('Todos');
+      document.querySelectorAll('.seg-btn[data-year="' + year + '"]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          render(b.getAttribute('data-team'));
+        });
+      });
+    }
+
+    mountAltairYear(2024, ROWS_2024);
+    mountAltairYear(2025, ROWS_2025);
+  })();
+  </script>
+</body>
+</html>
