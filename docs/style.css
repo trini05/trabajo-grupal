@@ -303,7 +303,27 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   color: var(--yellow);
   text-align: center;
   margin-top: 8px;
-  margin-bottom: 64px;
+  margin-bottom: 0;
+}
+
+.hero-clubs-logos {
+  width: min(380px, 86vw);
+  aspect-ratio: 650 / 300;
+  margin: 36px auto 52px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-clubs-logos img {
+  width: 295.4%;
+  max-width: none;
+  height: auto;
+  display: block;
+  transform: translate(-0.1%, -0.2%);
+  pointer-events: none;
+  user-select: none;
 }
 
 .opening-column {
@@ -1126,6 +1146,181 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   }
 }
 
+.podio-analysis-note {
+  max-width: 72ch;
+  margin: 26px 0 0;
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: var(--text-muted);
+}
+
+.podio-analysis-note strong {
+  color: var(--text);
+}
+
+.podio-compact-grid {
+  margin-top: 14px;
+  gap: 18px;
+}
+
+.podio-compact-card {
+  background: #000000;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px 14px;
+}
+
+.podio-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.podio-card-title {
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+}
+
+.podio-brief-note {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--text-muted);
+  margin: 8px 0 10px;
+}
+
+.podio-ctrl-group .seg-btn {
+  padding: 4px 9px;
+  font-size: 11px;
+}
+
+.podio-stage {
+  background: #000000;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 12px;
+  min-height: 204px;
+  padding: 6px 6px 2px;
+}
+
+.podio-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  cursor: pointer;
+  outline: none;
+}
+
+.podio-col--left { order: 1; }
+.podio-col--center { order: 2; }
+.podio-col--right { order: 3; }
+
+.podio-shield {
+  display: block;
+  width: auto;
+  height: 40px;
+  max-width: 44px;
+  object-fit: contain;
+  margin-bottom: 5px;
+  transition: transform 150ms ease;
+}
+
+.podio-shield--uch {
+  height: 44px;
+}
+
+.podio-col:hover .podio-shield,
+.podio-col:focus-visible .podio-shield {
+  transform: translateY(-2px);
+}
+
+.podio-val {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  margin-bottom: 5px;
+}
+
+.podio-bar {
+  width: 100%;
+  border-radius: 5px 5px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: height 220ms ease, filter 150ms ease;
+}
+
+.podio-col:hover .podio-bar,
+.podio-col:focus-visible .podio-bar {
+  filter: brightness(1.08);
+}
+
+.podio-bar--rank1 { height: 108px; }
+.podio-bar--rank2 { height: 78px; }
+.podio-bar--rank3 { height: 54px; }
+
+.podio-bar--colo {
+  background: #ffffff;
+  color: #000000;
+}
+
+.podio-bar--uch {
+  background: #d62828;
+  color: #ffffff;
+}
+
+.podio-bar--uc {
+  background: #1eaaf1;
+  color: #000000;
+}
+
+.podio-rank {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.podio-detail-line {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  min-height: 28px;
+}
+
+.podio-detail-line strong {
+  color: #ffffff;
+}
+
+@media (max-width: 520px) {
+  .podio-compact-card {
+    padding: 14px 12px 12px;
+  }
+  .podio-stage {
+    gap: 8px;
+    min-height: 192px;
+  }
+  .podio-bar--rank1 { height: 96px; }
+  .podio-bar--rank2 { height: 70px; }
+  .podio-bar--rank3 { height: 48px; }
+  .podio-rank { font-size: 18px; }
+}
+
 .price-card {
   background: rgba(10, 10, 10, 0.92);
   border: 1px solid var(--border);
@@ -1639,10 +1834,29 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
 
 .footer-inner {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 12px 24px;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  text-align: left;
+}
+
+.footer-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  text-align: left;
+}
+
+.footer-repo-link {
+  color: var(--yellow);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-repo-link:hover {
+  color: #ffffff;
 }
 
 /* Reduced Motion */
@@ -1663,3 +1877,68 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
     animation: none !important;
   }
 }
+
+/* Layout standalone para graficos.html */
+.charts-standalone-header {
+  padding: 36px 0 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+
+.charts-standalone-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.charts-standalone-sub {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.chart-export-bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.export-jpg-btn {
+  background: #141414;
+  color: var(--yellow);
+  border: 1px solid rgba(255, 210, 31, 0.45);
+  border-radius: 6px;
+  padding: 6px 13px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: var(--font-body);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.export-jpg-btn:hover {
+  background: #1f1f1f;
+  border-color: var(--yellow);
+}
+
+.story-shell--charts {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 28px 64px;
+}
+
+.story-section--compact {
+  padding: 44px 0;
+}
+
+@media (max-width: 640px) {
+  .story-shell--charts {
+    padding: 0 16px 48px;
+  }
+}
+

@@ -1,354 +1,3 @@
-// =========================================================================
-// Factor Hincha — Lógica e interactividad (JS puro, sin dependencias)
-// =========================================================================
-
-(function () {
-    var ROWS_2024 = [
-      {"Equipo":"Colo-Colo","Fecha":"2024-03-03","Fecha N°":"Fecha 3","Hora":"18:00","Hora decimal":18,"Rival":"Huachipato","Estadio":"Estadio Monumental","Resultado":"Victoria","Aforo Autorizado":30000,"Público Controlado":24927,"% Ocupación":83.1,"Precio Más Bajo (CLP)":7000,"Día de la semana":"Domingo","Tipo de día":"Fin de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Colo-Colo","Fecha":"2024-03-10","Fecha N°":"Fecha 4","Hora":"18:00","Hora decimal":18,"Rival":"Universidad de Chile","Estadio":"Estadio Monumental","Resultado":"Derrota","Aforo Autorizado":32000,"Público Controlado":32000,"% Ocupación":100,"Precio Más Bajo (CLP)":10000,"Día de la semana":"Domingo","Tipo de día":"Fin de semana","Tipo de partido":"Clásico"},
-      {"Equipo":"Colo-Colo","Fecha":"2024-03-30","Fecha N°":"Fecha 6","Hora":"18:00","Hora decimal":18,"Rival":"Everton","Estadio":"Estadio Monumental","Resultado":"Victoria","Aforo Autorizado":30000,"Público Controlado":25021,"% Ocupación":83.4,"Precio Más Bajo (CLP)":7000,"Día de la semana":"Sábado","Tipo de día":"Fin de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Colo-Colo","Fecha":"2024-04-15","Fecha N°":"Fecha 8","Hora":"20:30","Hora decimal":20.5,"Rival":"Cobreloa","Estadio":"Estadio Monumental","Resultado":"Derrota","Aforo Autorizado":30000,"Público Controlado":27378,"% Ocupación":91.3,"Precio Más Bajo (CLP)":7000,"Día de la semana":"Lunes","Tipo de día":"Día de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Colo-Colo","Fecha":"2024-04-28","Fecha N°":"Fecha 10","Hora":"18:00","Hora decimal":18,"Rival":"Unión La Calera","Estadio":"Estadio Monumental","Resultado":"Victoria","Aforo Autorizado":30000,"Público Controlado":21699,"% Ocupación":72.3,"Precio Más Bajo (CLP)":7000,"Día de la semana":"Domingo","Tipo de día":"Fin de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Colo-Colo","Fecha":"2024-05-19","Fecha N°":"Fecha 13","Hora":"17:30","Hora decimal":17.5,"Rival":"Palestino","Estadio":"Estadio Monumental","Resultado":"Victoria","Aforo Autorizado":30000,"Público Controlado":26600,"% Ocupación":88.7,"Precio Más Bajo (CLP)":7000,"Día de la semana":"Domingo","Tipo de día":"Fin de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Colo-Colo","Fecha":"2024-06-02","Fecha N°":"Fecha 15","Hora":"17:30","Hora decimal":17.5,"Rival":"Deportes Copiapó","Estadio":"Estadio Monumental","Resultado":"Derrota","Aforo Autorizado":30000,"Público Controlado":27325,"% Ocupación":91.1,"Precio Más Bajo (CLP)":7000,"Día de la semana":"Domingo","Tipo de día":"Fin de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Colo-Colo","Fecha":"2024-07-21","Fecha N°":"Fecha 16","Hora":"17:30","Hora decimal":17.5,"Rival":"Unión Española","Estadio":"Estadio Monumental","Resultado":"Victoria","Aforo Autorizado":25000,"Público Controlado":16178,"% Ocupación":64.7,"Precio Más Bajo (CLP)":7000,"Día de la semana":"Domingo","Tipo de día":"Fin de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Colo-Colo","Fecha":"2024-08-03","Fecha N°":"Fecha 18","Hora":"15:00","Hora decimal":15,"Rival":"O'Higgins","Estadio":"Estadio Monumental","Resultado":"Empate","Aforo Autorizado":30000,"Público Controlado":17160,"% Ocupación":57.2,"Precio Más Bajo (CLP)":7000,"Día de la semana":"Sábado","Tipo de día":"Fin de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Colo-Colo","Fecha":"2024-08-18","Fecha N°":"Fecha 20","Hora":"15:00","Hora decimal":15,"Rival":"Coquimbo Unido","Estadio":"Estadio Monumental","Resultado":"Victoria","Aforo Autorizado":40000,"Público Controlado":27994,"% Ocupación":70,"Precio Más Bajo (CLP)":7000,"Día de la semana":"Domingo","Tipo de día":"Fin de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Colo-Colo","Fecha":"2024-08-25","Fecha N°":"Fecha 21","Hora":"15:00","Hora decimal":15,"Rival":"Everton","Estadio":"Estadio Monumental","Resultado":"Victoria","Aforo Autorizado":30000,"Público Controlado":25021,"% Ocupación":83.4,"Precio Más Bajo (CLP)":7000,"Día de la semana":"Domingo","Tipo de día":"Fin de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Colo-Colo","Fecha":"2024-09-15","Fecha N°":"Fecha 24","Hora":"15:00","Hora decimal":15,"Rival":"Universidad Católica","Estadio":"Estadio Monumental","Resultado":"Victoria","Aforo Autorizado":42000,"Público Controlado":40198,"% Ocupación":95.7,"Precio Más Bajo (CLP)":10000,"Día de la semana":"Domingo","Tipo de día":"Fin de semana","Tipo de partido":"Clásico"},
-      {"Equipo":"Colo-Colo","Fecha":"2024-09-28","Fecha N°":"Fecha 26","Hora":"20:00","Hora decimal":20,"Rival":"Cobresal","Estadio":"Estadio Monumental","Resultado":"Victoria","Aforo Autorizado":35000,"Público Controlado":31551,"% Ocupación":90.1,"Precio Más Bajo (CLP)":7000,"Día de la semana":"Sábado","Tipo de día":"Fin de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Colo-Colo","Fecha":"2024-10-06","Fecha N°":"Fecha 27","Hora":"20:00","Hora decimal":20,"Rival":"Audax Italiano","Estadio":"Estadio Monumental","Resultado":"Victoria","Aforo Autorizado":42000,"Público Controlado":38940,"% Ocupación":92.7,"Precio Más Bajo (CLP)":7000,"Día de la semana":"Domingo","Tipo de día":"Fin de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Colo-Colo","Fecha":"2024-11-03","Fecha N°":"Fecha 29","Hora":"18:00","Hora decimal":18,"Rival":"Deportes Iquique","Estadio":"Estadio Monumental","Resultado":"Victoria","Aforo Autorizado":42000,"Público Controlado":40128,"% Ocupación":95.5,"Precio Más Bajo (CLP)":7000,"Día de la semana":"Domingo","Tipo de día":"Fin de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Universidad de Chile","Fecha":"2024-02-24","Fecha N°":"Fecha 2","Hora":"18:00","Hora decimal":18,"Rival":"Audax Italiano","Estadio":"Estadio Nacional","Resultado":"Victoria","Aforo Autorizado":32000,"Público Controlado":31607,"% Ocupación":98.8,"Precio Más Bajo (CLP)":11000,"Día de la semana":"Sábado","Tipo de día":"Fin de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Universidad de Chile","Fecha":"2024-03-16","Fecha N°":"Fecha 5","Hora":"18:00","Hora decimal":18,"Rival":"O'Higgins","Estadio":"Estadio Nacional","Resultado":"Victoria","Aforo Autorizado":35000,"Público Controlado":35000,"% Ocupación":100,"Precio Más Bajo (CLP)":11000,"Día de la semana":"Sábado","Tipo de día":"Fin de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Universidad de Chile","Fecha":"2024-03-25","Fecha N°":"Fecha 1","Hora":"19:00","Hora decimal":19,"Rival":"Cobresal","Estadio":"Estadio Nacional","Resultado":"Empate","Aforo Autorizado":40000,"Público Controlado":40000,"% Ocupación":100,"Precio Más Bajo (CLP)":11000,"Día de la semana":"Lunes","Tipo de día":"Día de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Universidad de Chile","Fecha":"2024-04-07","Fecha N°":"Fecha 7","Hora":"20:00","Hora decimal":20,"Rival":"Unión Española","Estadio":"Estadio Nacional","Resultado":"Victoria","Aforo Autorizado":45000,"Público Controlado":30932,"% Ocupación":68.7,"Precio Más Bajo (CLP)":11000,"Día de la semana":"Domingo","Tipo de día":"Fin de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Universidad de Chile","Fecha":"2024-04-14","Fecha N°":"Fecha 8","Hora":"12:30","Hora decimal":12.5,"Rival":"Coquimbo Unido","Estadio":"Estadio Nacional","Resultado":"Empate","Aforo Autorizado":45000,"Público Controlado":44892,"% Ocupación":99.8,"Precio Más Bajo (CLP)":11000,"Día de la semana":"Domingo","Tipo de día":"Fin de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Universidad de Chile","Fecha":"2024-05-05","Fecha N°":"Fecha 11","Hora":"17:30","Hora decimal":17.5,"Rival":"Deportes Iquique","Estadio":"Estadio Nacional","Resultado":"Empate","Aforo Autorizado":21000,"Público Controlado":16000,"% Ocupación":76.2,"Precio Más Bajo (CLP)":11000,"Día de la semana":"Domingo","Tipo de día":"Fin de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Universidad de Chile","Fecha":"2024-05-18","Fecha N°":"Fecha 13","Hora":"17:30","Hora decimal":17.5,"Rival":"Universidad Católica","Estadio":"Estadio Nacional","Resultado":"Derrota","Aforo Autorizado":45000,"Público Controlado":44359,"% Ocupación":98.6,"Precio Más Bajo (CLP)":11000,"Día de la semana":"Sábado","Tipo de día":"Fin de semana","Tipo de partido":"Clásico"},
-      {"Equipo":"Universidad de Chile","Fecha":"2024-05-26","Fecha N°":"Fecha 14","Hora":"17:30","Hora decimal":17.5,"Rival":"Ñublense","Estadio":"Estadio Nacional","Resultado":"Empate","Aforo Autorizado":45000,"Público Controlado":40057,"% Ocupación":89,"Precio Más Bajo (CLP)":11000,"Día de la semana":"Domingo","Tipo de día":"Fin de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Universidad de Chile","Fecha":"2024-07-28","Fecha N°":"Fecha 17","Hora":"17:30","Hora decimal":17.5,"Rival":"Audax Italiano","Estadio":"Estadio Nacional","Resultado":"Victoria","Aforo Autorizado":32000,"Público Controlado":31607,"% Ocupación":98.8,"Precio Más Bajo (CLP)":11000,"Día de la semana":"Domingo","Tipo de día":"Fin de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Universidad de Chile","Fecha":"2024-08-10","Fecha N°":"Fecha 19","Hora":"15:00","Hora decimal":15,"Rival":"Colo-Colo","Estadio":"Estadio Nacional","Resultado":"Empate","Aforo Autorizado":45000,"Público Controlado":44987,"% Ocupación":100,"Precio Más Bajo (CLP)":11000,"Día de la semana":"Sábado","Tipo de día":"Fin de semana","Tipo de partido":"Clásico"},
-      {"Equipo":"Universidad de Chile","Fecha":"2024-08-23","Fecha N°":"Fecha 21","Hora":"18:00","Hora decimal":18,"Rival":"Cobreloa","Estadio":"Estadio Nacional","Resultado":"Victoria","Aforo Autorizado":45000,"Público Controlado":34690,"% Ocupación":77.1,"Precio Más Bajo (CLP)":11000,"Día de la semana":"Viernes","Tipo de día":"Día de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Universidad de Chile","Fecha":"2024-08-27","Fecha N°":"Fecha 22","Hora":"18:00","Hora decimal":18,"Rival":"Unión Española","Estadio":"Estadio Nacional","Resultado":"Victoria","Aforo Autorizado":45000,"Público Controlado":30932,"% Ocupación":68.7,"Precio Más Bajo (CLP)":11000,"Día de la semana":"Martes","Tipo de día":"Día de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Universidad de Chile","Fecha":"2024-09-15","Fecha N°":"Fecha 24","Hora":"17:30","Hora decimal":17.5,"Rival":"Palestino","Estadio":"Estadio Nacional","Resultado":"Victoria","Aforo Autorizado":42000,"Público Controlado":35831,"% Ocupación":85.3,"Precio Más Bajo (CLP)":11000,"Día de la semana":"Domingo","Tipo de día":"Fin de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Universidad de Chile","Fecha":"2024-10-05","Fecha N°":"Fecha 27","Hora":"17:30","Hora decimal":17.5,"Rival":"Unión La Calera","Estadio":"Estadio Nacional","Resultado":"Victoria","Aforo Autorizado":45000,"Público Controlado":41221,"% Ocupación":91.6,"Precio Más Bajo (CLP)":11000,"Día de la semana":"Sábado","Tipo de día":"Fin de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Universidad de Chile","Fecha":"2024-11-10","Fecha N°":"Fecha 30","Hora":"16:00","Hora decimal":16,"Rival":"Everton","Estadio":"Estadio Nacional","Resultado":"Empate","Aforo Autorizado":45000,"Público Controlado":45000,"% Ocupación":100,"Precio Más Bajo (CLP)":11000,"Día de la semana":"Domingo","Tipo de día":"Fin de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Universidad Católica","Fecha":"2024-02-23","Fecha N°":"Fecha 2","Hora":"19:00","Hora decimal":19,"Rival":"Ñublense","Estadio":"Estadio Santa Laura","Resultado":"Derrota","Aforo Autorizado":12000,"Público Controlado":7300,"% Ocupación":60.8,"Precio Más Bajo (CLP)":11000,"Día de la semana":"Viernes","Tipo de día":"Día de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Universidad Católica","Fecha":"2024-03-11","Fecha N°":"Fecha 4","Hora":"19:00","Hora decimal":19,"Rival":"Everton","Estadio":"Estadio Santa Laura","Resultado":"Derrota","Aforo Autorizado":12000,"Público Controlado":7293,"% Ocupación":60.8,"Precio Más Bajo (CLP)":11000,"Día de la semana":"Lunes","Tipo de día":"Día de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Universidad Católica","Fecha":"2024-03-17","Fecha N°":"Fecha 5","Hora":"20:30","Hora decimal":20.5,"Rival":"Audax Italiano","Estadio":"Estadio Santa Laura","Resultado":"Empate","Aforo Autorizado":10000,"Público Controlado":6520,"% Ocupación":65.2,"Precio Más Bajo (CLP)":11000,"Día de la semana":"Domingo","Tipo de día":"Fin de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Universidad Católica","Fecha":"2024-04-06","Fecha N°":"Fecha 7","Hora":"17:30","Hora decimal":17.5,"Rival":"Cobresal","Estadio":"Estadio Santa Laura","Resultado":"Victoria","Aforo Autorizado":12000,"Público Controlado":8682,"% Ocupación":72.4,"Precio Más Bajo (CLP)":11000,"Día de la semana":"Sábado","Tipo de día":"Fin de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Universidad Católica","Fecha":"2024-04-20","Fecha N°":"Fecha 9","Hora":"17:30","Hora decimal":17.5,"Rival":"Colo-Colo","Estadio":"Estadio Santa Laura","Resultado":"Derrota","Aforo Autorizado":15000,"Público Controlado":12008,"% Ocupación":80,"Precio Más Bajo (CLP)":13500,"Día de la semana":"Sábado","Tipo de día":"Fin de semana","Tipo de partido":"Clásico"},
-      {"Equipo":"Universidad Católica","Fecha":"2024-05-11","Fecha N°":"Fecha 12","Hora":"17:30","Hora decimal":17.5,"Rival":"O'Higgins","Estadio":"Estadio Santa Laura","Resultado":"Victoria","Aforo Autorizado":12000,"Público Controlado":7400,"% Ocupación":61.7,"Precio Más Bajo (CLP)":11000,"Día de la semana":"Sábado","Tipo de día":"Fin de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Universidad Católica","Fecha":"2024-05-25","Fecha N°":"Fecha 14","Hora":"17:30","Hora decimal":17.5,"Rival":"Cobreloa","Estadio":"Estadio Santa Laura","Resultado":"Victoria","Aforo Autorizado":13000,"Público Controlado":11597,"% Ocupación":89.2,"Precio Más Bajo (CLP)":11000,"Día de la semana":"Sábado","Tipo de día":"Fin de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Universidad Católica","Fecha":"2024-07-20","Fecha N°":"Fecha 16","Hora":"17:30","Hora decimal":17.5,"Rival":"Unión La Calera","Estadio":"Estadio Santa Laura","Resultado":"Victoria","Aforo Autorizado":12000,"Público Controlado":7563,"% Ocupación":63,"Precio Más Bajo (CLP)":11000,"Día de la semana":"Sábado","Tipo de día":"Fin de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Universidad Católica","Fecha":"2024-08-03","Fecha N°":"Fecha 18","Hora":"20:00","Hora decimal":20,"Rival":"Palestino","Estadio":"Estadio Santa Laura","Resultado":"Empate","Aforo Autorizado":12000,"Público Controlado":9196,"% Ocupación":76.6,"Precio Más Bajo (CLP)":11000,"Día de la semana":"Sábado","Tipo de día":"Fin de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Universidad Católica","Fecha":"2024-08-18","Fecha N°":"Fecha 20","Hora":"17:30","Hora decimal":17.5,"Rival":"Audax Italiano","Estadio":"Estadio Santa Laura","Resultado":"Victoria","Aforo Autorizado":12000,"Público Controlado":6902,"% Ocupación":57.5,"Precio Más Bajo (CLP)":11000,"Día de la semana":"Domingo","Tipo de día":"Fin de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Universidad Católica","Fecha":"2024-08-28","Fecha N°":"Fecha 22","Hora":"20:30","Hora decimal":20.5,"Rival":"Cobresal","Estadio":"Estadio Santa Laura","Resultado":"Victoria","Aforo Autorizado":10000,"Público Controlado":8682,"% Ocupación":86.8,"Precio Más Bajo (CLP)":11000,"Día de la semana":"Miércoles","Tipo de día":"Día de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Universidad Católica","Fecha":"2024-08-31","Fecha N°":"Fecha 23","Hora":"17:30","Hora decimal":17.5,"Rival":"Deportes Iquique","Estadio":"Estadio Santa Laura","Resultado":"Empate","Aforo Autorizado":12000,"Público Controlado":9143,"% Ocupación":76.2,"Precio Más Bajo (CLP)":11000,"Día de la semana":"Sábado","Tipo de día":"Fin de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Universidad Católica","Fecha":"2024-09-25","Fecha N°":"Fecha 25","Hora":"20:30","Hora decimal":20.5,"Rival":"Deportes Copiapó","Estadio":"Estadio Bicentenario La Florida","Resultado":"Victoria","Aforo Autorizado":9000,"Público Controlado":6507,"% Ocupación":72.3,"Precio Más Bajo (CLP)":11000,"Día de la semana":"Miércoles","Tipo de día":"Día de semana","Tipo de partido":"Regular"},
-      {"Equipo":"Universidad Católica","Fecha":"2024-10-19","Fecha N°":"Fecha 28","Hora":"18:00","Hora decimal":18,"Rival":"Universidad de Chile","Estadio":"Estadio Santa Laura","Resultado":"Derrota","Aforo Autorizado":15000,"Público Controlado":15000,"% Ocupación":100,"Precio Más Bajo (CLP)":13500,"Día de la semana":"Sábado","Tipo de día":"Fin de semana","Tipo de partido":"Clásico"},
-      {"Equipo":"Universidad Católica","Fecha":"2024-11-10","Fecha N°":"Fecha 30","Hora":"16:00","Hora decimal":16,"Rival":"Coquimbo Unido","Estadio":"Estadio Santa Laura","Resultado":"Derrota","Aforo Autorizado":12000,"Público Controlado":10458,"% Ocupación":87.2,"Precio Más Bajo (CLP)":11000,"Día de la semana":"Domingo","Tipo de día":"Fin de semana","Tipo de partido":"Regular"}
-    ];
-
-    var ROWS_2025 = [
-      {"Equipo": "Colo-Colo", "Fecha": "2025-02-24", "Fecha N°": "Fecha 2", "Hora": "20:00", "Hora decimal": 20.0, "Rival": "O'Higgins", "Estadio": "Estadio Monumental", "Resultado": "Derrota", "Aforo Autorizado": 35000, "Día de la semana": "Lunes", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Colo-Colo", "Fecha": "2025-02-09", "Fecha N°": "Fecha 4", "Hora": "20:30", "Hora decimal": 20.5, "Rival": "Everton", "Estadio": "Estadio Monumental", "Resultado": "Victoria", "Aforo Autorizado": 35000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Colo-Colo", "Fecha": "2025-03-27", "Fecha N°": "Fecha 6", "Hora": "18:15", "Hora decimal": 18.25, "Rival": "Palestino", "Estadio": "Estadio Monumental", "Resultado": "Empate", "Aforo Autorizado": 35000, "Día de la semana": "Jueves", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Colo-Colo", "Fecha": "2025-04-26", "Fecha N°": "Fecha 9", "Hora": "20:00", "Hora decimal": 20.0, "Rival": "Coquimbo Unido", "Estadio": "Estadio Monumental", "Resultado": "Victoria", "Aforo Autorizado": 42000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Colo-Colo", "Fecha": "2025-05-19", "Fecha N°": "Fecha 11", "Hora": "18:00", "Hora decimal": 18.0, "Rival": "Ñublense", "Estadio": "Estadio Monumental", "Resultado": "Empate", "Aforo Autorizado": 35000, "Día de la semana": "Lunes", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Colo-Colo", "Fecha": "2025-05-24", "Fecha N°": "Fecha 12", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "Unión Española", "Estadio": "Estadio Monumental", "Resultado": "Victoria", "Aforo Autorizado": 35000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Colo-Colo", "Fecha": "2025-06-17", "Fecha N°": "Fecha 14", "Hora": "18:00", "Hora decimal": 18.0, "Rival": "Cobresal", "Estadio": "Estadio Monumental", "Resultado": "Victoria", "Aforo Autorizado": 35000, "Día de la semana": "Martes", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Colo-Colo", "Fecha": "2025-07-19", "Fecha N°": "Fecha 16", "Hora": "15:00", "Hora decimal": 15.0, "Rival": "Deportes La Serena", "Estadio": "Estadio Monumental", "Resultado": "Victoria", "Aforo Autorizado": 38000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Colo-Colo", "Fecha": "2025-08-03", "Fecha N°": "Fecha 18", "Hora": "15:00", "Hora decimal": 15.0, "Rival": "Huachipato", "Estadio": "Estadio Monumental", "Resultado": "Empate", "Aforo Autorizado": 42000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Colo-Colo", "Fecha": "2025-08-16", "Fecha N°": "Fecha 20", "Hora": "15:00", "Hora decimal": 15.0, "Rival": "Universidad Católica", "Estadio": "Estadio Monumental", "Resultado": "Derrota", "Aforo Autorizado": 35000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Clásico"},
-      {"Equipo": "Colo-Colo", "Fecha": "2025-08-31", "Fecha N°": "Fecha 22", "Hora": "15:00", "Hora decimal": 15.0, "Rival": "Universidad de Chile", "Estadio": "Estadio Monumental", "Resultado": "Victoria", "Aforo Autorizado": 35000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Clásico"},
-      {"Equipo": "Colo-Colo", "Fecha": "2025-09-26", "Fecha N°": "Fecha 23", "Hora": "19:00", "Hora decimal": 19.0, "Rival": "Deportes Iquique", "Estadio": "Estadio Monumental", "Resultado": "Victoria", "Aforo Autorizado": 35000, "Día de la semana": "Viernes", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Colo-Colo", "Fecha": "2025-10-27", "Fecha N°": "Fecha 25", "Hora": "18:00", "Hora decimal": 18.0, "Rival": "Deportes Limache", "Estadio": "Estadio Monumental", "Resultado": "Empate", "Aforo Autorizado": 35000, "Día de la semana": "Lunes", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Colo-Colo", "Fecha": "2025-12-07", "Fecha N°": "Fecha 30", "Hora": "18:00", "Hora decimal": 18.0, "Rival": "Audax Italiano", "Estadio": "Estadio Monumental", "Resultado": "Derrota", "Aforo Autorizado": 35000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Universidad de Chile", "Fecha": "2025-02-15", "Fecha N°": "Fecha 1", "Hora": "20:30", "Hora decimal": 20.5, "Rival": "Ñublense", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 40000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Universidad de Chile", "Fecha": "2025-02-23", "Fecha N°": "Fecha 2", "Hora": "20:30", "Hora decimal": 20.5, "Rival": "Unión La Calera", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 40000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Universidad de Chile", "Fecha": "2025-07-12", "Fecha N°": "Fecha 7", "Hora": "15:00", "Hora decimal": 15.0, "Rival": "Colo-Colo", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 40000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Clásico"},
-      {"Equipo": "Universidad de Chile", "Fecha": "2025-04-17", "Fecha N°": "Fecha 8", "Hora": "18:00", "Hora decimal": 18.0, "Rival": "Deportes La Serena", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 40000, "Día de la semana": "Jueves", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Universidad de Chile", "Fecha": "2025-05-02", "Fecha N°": "Fecha 10", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "Universidad Católica", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 40000, "Día de la semana": "Viernes", "Tipo de día": "Día de semana", "Tipo de partido": "Clásico"},
-      {"Equipo": "Universidad de Chile", "Fecha": "2025-05-18", "Fecha N°": "Fecha 11", "Hora": "18:30", "Hora decimal": 18.5, "Rival": "Huachipato", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 40000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Universidad de Chile", "Fecha": "2025-05-31", "Fecha N°": "Fecha 13", "Hora": "15:00", "Hora decimal": 15.0, "Rival": "O'Higgins", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 42000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Universidad de Chile", "Fecha": "2025-06-21", "Fecha N°": "Fecha 15", "Hora": "15:00", "Hora decimal": 15.0, "Rival": "Deportes Iquique", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 40000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Universidad de Chile", "Fecha": "2025-08-04", "Fecha N°": "Fecha 18", "Hora": "18:00", "Hora decimal": 18.0, "Rival": "Cobresal", "Estadio": "Estadio Nacional", "Resultado": "Derrota", "Aforo Autorizado": 40000, "Día de la semana": "Lunes", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Universidad de Chile", "Fecha": "2025-08-09", "Fecha N°": "Fecha 19", "Hora": "15:00", "Hora decimal": 15.0, "Rival": "Unión Española", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 45000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Universidad de Chile", "Fecha": "2025-08-17", "Fecha N°": "Fecha 20", "Hora": "12:30", "Hora decimal": 12.5, "Rival": "Audax Italiano", "Estadio": "Estadio Nacional", "Resultado": "Derrota", "Aforo Autorizado": 40000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Universidad de Chile", "Fecha": "2025-11-05", "Fecha N°": "Fecha 21", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "Everton", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 42000, "Día de la semana": "Miércoles", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Universidad de Chile", "Fecha": "2025-10-13", "Fecha N°": "Fecha 24", "Hora": "16:00", "Hora decimal": 16.0, "Rival": "Palestino", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 40000, "Día de la semana": "Lunes", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Universidad de Chile", "Fecha": "2025-11-09", "Fecha N°": "Fecha 27", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "Deportes Limache", "Estadio": "Estadio Nacional", "Resultado": "Victoria", "Aforo Autorizado": 40000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Universidad de Chile", "Fecha": "2025-12-02", "Fecha N°": "Fecha 29", "Hora": "18:00", "Hora decimal": 18.0, "Rival": "Coquimbo Unido", "Estadio": "Estadio Nacional", "Resultado": "Empate", "Aforo Autorizado": 45000, "Día de la semana": "Martes", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Universidad Católica", "Fecha": "2025-02-17", "Fecha N°": "Fecha 1", "Hora": "18:00", "Hora decimal": 18.0, "Rival": "Audax Italiano", "Estadio": "Estadio Santa Laura", "Resultado": "Victoria", "Aforo Autorizado": 12000, "Día de la semana": "Lunes", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Universidad Católica", "Fecha": "2025-03-01", "Fecha N°": "Fecha 3", "Hora": "18:00", "Hora decimal": 18.0, "Rival": "Deportes Iquique", "Estadio": "Estadio Santa Laura", "Resultado": "Victoria", "Aforo Autorizado": 12000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Universidad Católica", "Fecha": "2025-07-06", "Fecha N°": "Fecha 5", "Hora": "P/D", "Hora decimal": 11.0, "Rival": "Colo-Colo", "Estadio": "Estadio Santa Laura", "Resultado": "Victoria", "Aforo Autorizado": 12000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Clásico"},
-      {"Equipo": "Universidad Católica", "Fecha": "2025-04-19", "Fecha N°": "Fecha 8", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "Deportes Limache", "Estadio": "Estadio San Carlos de Apoquindo", "Resultado": "Victoria", "Aforo Autorizado": 20000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Universidad Católica", "Fecha": "2025-04-25", "Fecha N°": "Fecha 9", "Hora": "20:30", "Hora decimal": 20.5, "Rival": "Everton", "Estadio": "Estadio San Carlos de Apoquindo", "Resultado": "Victoria", "Aforo Autorizado": 20000, "Día de la semana": "Viernes", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Universidad Católica", "Fecha": "2025-05-25", "Fecha N°": "Fecha 12", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "Deportes La Serena", "Estadio": "Estadio San Carlos de Apoquindo", "Resultado": "Derrota", "Aforo Autorizado": 20000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Universidad Católica", "Fecha": "2025-06-14", "Fecha N°": "Fecha 14", "Hora": "15:00", "Hora decimal": 15.0, "Rival": "Huachipato", "Estadio": "Estadio San Carlos de Apoquindo", "Resultado": "Victoria", "Aforo Autorizado": 20000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Universidad Católica", "Fecha": "2025-07-27", "Fecha N°": "Fecha 17", "Hora": "15:00", "Hora decimal": 15.0, "Rival": "Coquimbo Unido", "Estadio": "Estadio San Carlos de Apoquindo", "Resultado": "Derrota", "Aforo Autorizado": 20000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Universidad Católica", "Fecha": "2025-10-09", "Fecha N°": "Fecha 19", "Hora": "20:30", "Hora decimal": 20.5, "Rival": "Ñublense", "Estadio": "Estadio San Carlos de Apoquindo", "Resultado": "Victoria", "Aforo Autorizado": 20000, "Día de la semana": "Jueves", "Tipo de día": "Día de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Universidad Católica", "Fecha": "2025-08-23", "Fecha N°": "Fecha 21", "Hora": "20:00", "Hora decimal": 20.0, "Rival": "Unión Española", "Estadio": "Estadio San Carlos de Apoquindo", "Resultado": "Victoria", "Aforo Autorizado": 20000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Universidad Católica", "Fecha": "2025-08-30", "Fecha N°": "Fecha 22", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "Cobresal", "Estadio": "Estadio San Carlos de Apoquindo", "Resultado": "Victoria", "Aforo Autorizado": 20000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Universidad Católica", "Fecha": "2025-10-26", "Fecha N°": "Fecha 25", "Hora": "12:30", "Hora decimal": 12.5, "Rival": "Universidad de Chile", "Estadio": "Estadio San Carlos de Apoquindo", "Resultado": "Victoria", "Aforo Autorizado": 20000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Clásico"},
-      {"Equipo": "Universidad Católica", "Fecha": "2025-11-02", "Fecha N°": "Fecha 26", "Hora": "17:30", "Hora decimal": 17.5, "Rival": "O'Higgins", "Estadio": "Estadio San Carlos de Apoquindo", "Resultado": "Derrota", "Aforo Autorizado": 20000, "Día de la semana": "Domingo", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Universidad Católica", "Fecha": "2025-11-22", "Fecha N°": "Fecha 28", "Hora": "20:30", "Hora decimal": 20.5, "Rival": "Palestino", "Estadio": "Estadio San Carlos de Apoquindo", "Resultado": "Victoria", "Aforo Autorizado": 20000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"},
-      {"Equipo": "Universidad Católica", "Fecha": "2025-12-06", "Fecha N°": "Fecha 30", "Hora": "18:00", "Hora decimal": 18.0, "Rival": "Unión La Calera", "Estadio": "Estadio San Carlos de Apoquindo", "Resultado": "Victoria", "Aforo Autorizado": 20000, "Día de la semana": "Sábado", "Tipo de día": "Fin de semana", "Tipo de partido": "Regular"}
-    ];
-
-    var BASE_SPEC = {
-      "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-      "background": "transparent",
-      "data": {"values": []},
-      "facet": {
-        "row": {
-          "field": "Equipo",
-          "type": "nominal",
-          "sort": ["Colo-Colo", "Universidad de Chile", "Universidad Católica"],
-          "title": null,
-          "header": {
-            "labelAngle": 0,
-            "labelAlign": "left",
-            "labelFont": "Telegraf, Verdana, sans-serif",
-            "labelFontSize": 13.5,
-            "labelFontWeight": "bold",
-            "labelColor": "#ffffff",
-            "labelPadding": 8
-          }
-        }
-      },
-      "spec": {
-        "width": 640,
-        "height": 130,
-        "mark": {"type": "point", "filled": true, "opacity": 0.92, "cursor": "pointer"},
-        "encoding": {
-          "x": {
-            "field": "Fecha",
-            "type": "temporal",
-            "title": null,
-            "axis": {"format": "%b", "grid": false}
-          },
-          "y": {
-            "field": "Hora decimal",
-            "type": "quantitative",
-            "title": "Hora de inicio",
-            "scale": {"domain": [11.5, 21.5]},
-            "axis": {"values": [12, 14, 16, 18, 20], "labelExpr": "datum.value + ':00'"}
-          },
-          "color": {
-            "field": "Equipo",
-            "type": "nominal",
-            "scale": {
-              "domain": ["Colo-Colo", "Universidad de Chile", "Universidad Católica"],
-              "range": ["#FFFFFF", "#D62828", "#1EAAF1"]
-            },
-            "legend": null
-          },
-          "size": {
-            "field": "Aforo Autorizado",
-            "type": "quantitative",
-            "scale": {"range": [50, 500]},
-            "legend": {
-              "title": "Aforo autorizado",
-              "format": ",.0f",
-              "values": [10000, 20000, 30000, 40000]
-            }
-          },
-          "shape": {
-            "field": "Tipo de día",
-            "type": "nominal",
-            "scale": {
-              "domain": ["Fin de semana", "Día de semana"],
-              "range": ["circle", "diamond"]
-            },
-            "legend": {"title": "Tipo de día"}
-          },
-          "stroke": {
-            "field": "Tipo de partido",
-            "type": "nominal",
-            "scale": {
-              "domain": ["Clásico", "Regular"],
-              "range": ["#FFD21F", "#111111"]
-            },
-            "legend": {"title": "Tipo de partido"}
-          },
-          "strokeWidth": {
-            "field": "Tipo de partido",
-            "type": "nominal",
-            "scale": {
-              "domain": ["Clásico", "Regular"],
-              "range": [3, 1]
-            },
-            "legend": null
-          },
-          "tooltip": [
-            {"field": "Equipo", "type": "nominal"},
-            {"field": "Fecha N°", "type": "nominal"},
-            {"field": "Rival", "type": "nominal"},
-            {"field": "Fecha", "type": "temporal", "format": "%d/%m/%Y"},
-            {"field": "Día de la semana", "type": "nominal", "title": "Día"},
-            {"field": "Hora", "type": "nominal"},
-            {"field": "Estadio", "type": "nominal"},
-            {"field": "Aforo Autorizado", "type": "quantitative", "format": ",.0f", "title": "Aforo"},
-            {"field": "Tipo de partido", "type": "nominal", "title": "Tipo"}
-          ]
-        }
-      },
-      "config": {
-        "font": "Verdana, sans-serif",
-        "view": {
-          "stroke": "rgba(255,255,255,0.16)",
-          "fill": "rgba(255,255,255,0.025)",
-          "cornerRadius": 6
-        },
-        "axis": {
-          "labelFont": "Verdana, sans-serif",
-          "titleFont": "Verdana, sans-serif",
-          "labelFontSize": 11,
-          "titleFontSize": 11,
-          "labelColor": "rgba(255,255,255,0.78)",
-          "titleColor": "rgba(255,255,255,0.85)",
-          "gridColor": "rgba(255,255,255,0.10)",
-          "domainColor": "rgba(255,255,255,0.32)",
-          "tickColor": "rgba(255,255,255,0.32)"
-        },
-        "legend": {
-          "labelFont": "Verdana, sans-serif",
-          "titleFont": "Telegraf, Verdana, sans-serif",
-          "labelFontSize": 11.5,
-          "titleFontSize": 12,
-          "labelColor": "rgba(255,255,255,0.82)",
-          "titleColor": "#ffffff",
-          "symbolStrokeColor": "#ffffff"
-        }
-      }
-    };
-
-    function mountAltairYear(year, rows) {
-      var el = document.getElementById('altair-prog-' + year);
-      var fallbackSvg = document.getElementById('svg-prog-' + year);
-      var inspectorId = 'inspector-' + year;
-
-      function showFallback() {
-        if (el) el.style.display = 'none';
-        if (fallbackSvg) {
-          fallbackSvg.style.display = 'block';
-          fallbackSvg.removeAttribute('aria-hidden');
-        }
-      }
-
-      function showVega() {
-        if (el) el.style.display = 'block';
-        if (fallbackSvg) {
-          fallbackSvg.style.display = 'none';
-          fallbackSvg.setAttribute('aria-hidden', 'true');
-        }
-      }
-
-      function updateInspectorFromDatum(r) {
-        if (!r || !r.Rival) return;
-        var box = document.getElementById(inspectorId);
-        if (!box) return;
-        var fechaStr = typeof r.Fecha === 'string' && r.Fecha.length >= 10
-          ? r.Fecha.slice(8, 10) + '/' + r.Fecha.slice(5, 7) + '/' + r.Fecha.slice(0, 4)
-          : '';
-        var horaTxt = r.Hora === 'P/D' ? 'P/D (Por definir)' : (r.Hora + ' hrs');
-        var attHtml = r['Público Controlado']
-          ? '<div><span class="inspector-label">Público / Ocupación</span><span class="inspector-val" style="color:var(--yellow);">' + Number(r['Público Controlado']).toLocaleString('es-CL') + ' pers. (' + r['% Ocupación'] + '%)</span></div>' +
-            '<div><span class="inspector-label">Precio más bajo</span><span class="inspector-val">$' + Number(r['Precio Más Bajo (CLP)']).toLocaleString('es-CL') + ' CLP</span></div>'
-          : '';
-        box.innerHTML =
-          '<div><span class="inspector-label">Equipo</span><span class="inspector-val">' + r.Equipo + '</span></div>' +
-          '<div><span class="inspector-label">Fecha N° / Rival</span><span class="inspector-val">' + r['Fecha N°'] + ' vs ' + r.Rival + '</span></div>' +
-          '<div><span class="inspector-label">Fecha</span><span class="inspector-val">' + r['Día de la semana'] + ' ' + fechaStr + '</span></div>' +
-          '<div><span class="inspector-label">Hora</span><span class="inspector-val">' + horaTxt + '</span></div>' +
-          '<div><span class="inspector-label">Estadio</span><span class="inspector-val">' + r.Estadio + '</span></div>' +
-          '<div><span class="inspector-label">Aforo Autorizado</span><span class="inspector-val">' + Number(r['Aforo Autorizado']).toLocaleString('es-CL') + ' personas</span></div>' +
-          attHtml +
-          '<div><span class="inspector-label">Tipo de partido</span><span class="inspector-val">' + r['Tipo de partido'] + ' (' + r['Tipo de día'] + ')</span></div>';
-      }
-
-      function render(team) {
-        if (typeof vegaEmbed !== 'function') {
-          showFallback();
-          return;
-        }
-        var s = JSON.parse(JSON.stringify(BASE_SPEC));
-        s.data.values = rows.filter(function (r) {
-          return team === 'Todos' || r.Equipo === team;
-        });
-        if (year === 2024) {
-          s.spec.encoding.tooltip.push(
-            {"field": "Público Controlado", "type": "quantitative", "format": ",.0f", "title": "Público"},
-            {"field": "% Ocupación", "type": "quantitative", "format": ".1f", "title": "Ocupación (%)"},
-            {"field": "Precio Más Bajo (CLP)", "type": "quantitative", "format": ",.0f", "title": "Precio mín. (CLP)"}
-          );
-        }
-        if (year === 2025) {
-          s.spec.encoding.y.scale.domain = [10.5, 21.5];
-          s.spec.encoding.y.axis.values = [11, 12, 14, 16, 18, 20];
-          s.spec.encoding.y.axis.labelExpr = "datum.value === 11 ? 'P/D' : datum.value + ':00'";
-        }
-        vegaEmbed(el, s, { actions: false, renderer: 'svg' }).then(function (res) {
-          if (el && el.querySelector('svg')) {
-            showVega();
-          } else {
-            showFallback();
-          }
-          var onEvent = function (e, item) {
-            if (item && item.datum && item.datum.Rival) {
-              updateInspectorFromDatum(item.datum);
-            }
-          };
-          res.view.addEventListener('click', onEvent);
-          res.view.addEventListener('mouseover', onEvent);
-        }).catch(function () {
-          showFallback();
-        });
-      }
-
-      render('Todos');
-      document.querySelectorAll('.seg-btn[data-year="' + year + '"]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          render(b.getAttribute('data-team'));
-        });
-      });
-    }
-
-    function loadScript(src, onOk, onErr) {
-      var s = document.createElement('script');
-      s.src = src;
-      s.async = true;
-      s.onload = onOk;
-      s.onerror = onErr;
-      document.head.appendChild(s);
-    }
-
-    function upgradeToVega() {
-      if (typeof vegaEmbed === 'function') {
-        mountAltairYear(2024, ROWS_2024);
-        mountAltairYear(2025, ROWS_2025);
-        return;
-      }
-      loadScript('https://cdn.jsdelivr.net/npm/vega@5.30.0', function () {
-        loadScript('https://cdn.jsdelivr.net/npm/vega-lite@5.21.0', function () {
-          loadScript('https://cdn.jsdelivr.net/npm/vega-embed@6.26.0', function () {
-            mountAltairYear(2024, ROWS_2024);
-            mountAltairYear(2025, ROWS_2025);
-          }, function () {});
-        }, function () {});
-      }, function () {});
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', upgradeToVega);
-    } else {
-      upgradeToVega();
-    }
-  })();
-
 (function () {
   'use strict';
 
@@ -402,51 +51,51 @@ Universidad Católica,Fecha 25,2024-09-25,20:30,Deportes Copiapó,Estadio Bicent
 Universidad Católica,Fecha 28,2024-10-19,18:00,Universidad de Chile,Estadio Santa Laura,1,2,Derrota,15000,15000,1.0,13500,18.0,Sábado,Fin de semana,Clásico,Tarde-noche (17:00-18:59)
 Universidad Católica,Fecha 30,2024-11-10,16:00,Coquimbo Unido,Estadio Santa Laura,1,2,Derrota,12000,10458,0.8715,11000,16.0,Domingo,Fin de semana,Regular,Tarde (antes de 17:00)`;
 
-  const CSV_2025 = `Equipo,Fecha N°,Fecha,Hora,Rival,Estadio,Goles Local,Goles Visita,Resultado,Aforo Autorizado,Público Controlado,% Ocupación,Precio Más Bajo (CLP),Puntos
-Colo-Colo,Fecha 2,2025-02-24 00:00:00,20.00,O'Higgins,Estadio Monumental,0,1,Derrota,35000,,-,,
-Colo-Colo,Fecha 4,2025-02-09 00:00:00,20.30,Everton,Estadio Monumental,2,0,Victoria,35000,,-,,
-Colo-Colo,Fecha 6,2025-03-27 00:00:00,18.15,Palestino,Estadio Monumental,1,1,Empate,35000,,-,,
-Colo-Colo,Fecha 9,2025-04-26 00:00:00,20.00,Coquimbo Unido,Estadio Monumental,2,0,Victoria,42000,,-,,
-Colo-Colo,Fecha 11,2025-05-19 00:00:00,18.00,Ñublense,Estadio Monumental,2,2,Empate,35000,,-,,
-Colo-Colo,Fecha 12,2025-05-24 00:00:00,17.30,Unión Española,Estadio Monumental,4,1,Victoria,35000,,-,,
-Colo-Colo,Fecha 14,2025-06-17 00:00:00,18.00,Cobresal,Estadio Monumental,4,0,Victoria,35000,,-,,
-Colo-Colo,Fecha 16,2025-07-19 00:00:00,15.00,Deportes La Serena,Estadio Monumental,2,1,Victoria,38000,,-,,
-Colo-Colo,Fecha 18,2025-08-03 00:00:00,15.00,Huachipato,Estadio Monumental,2,2,Empate,42000,,-,,
-Colo-Colo,Fecha 20,2025-08-16 00:00:00,15.00,Universidad Católica,Estadio Monumental,1,4,Derrota,35000,,-,,
-Colo-Colo,Fecha 22,2025-08-31 00:00:00,15.00,Universidad de Chile,Estadio Monumental,1,0,Victoria,35000,,-,,
-Colo-Colo,Fecha 23,2025-09-26 00:00:00,19.00,Deportes Iquique,Estadio Monumental,4,0,Victoria,35000,,-,,
-Colo-Colo,Fecha 25,2025-10-27 00:00:00,18.00,Deportes Limache,Estadio Monumental,2,2,Empate,35000,,-,,
-Colo-Colo,Fecha 30,2025-12-07 00:00:00,18.00,Audax Italiano,Estadio Monumental,1,2,Derrota,35000,,-,,
-Universidad de Chile,Fecha 1,2025-02-15 00:00:00,20.30,Ñublense,Estadio Nacional,5,0,Victoria,40000,-,-,12000,3
-Universidad de Chile,Fecha 2,2025-02-23 00:00:00,20.30,Unión La Calera,Estadio Nacional,1,0,Victoria,40000,-,-,12000,3
-Universidad de Chile,Fecha 7,2025-07-12 00:00:00,15.00,Colo-Colo,Estadio Nacional,2,1,Victoria,40000,-,-,12000,3
-Universidad de Chile,Fecha 8,2025-04-17 00:00:00,18.00,Deportes La Serena,Estadio Nacional,3,1,Victoria,40000,-,-,12000,3
-Universidad de Chile,Fecha 10,2025-05-02 00:00:00,17.30,Universidad Católica,Estadio Nacional,1,0,Victoria,40000,-,-,12000,3
-Universidad de Chile,Fecha 11,2025-05-18 00:00:00,18.30,Huachipato,Estadio Nacional,5,1,Victoria,40000,-,-,12000,3
-Universidad de Chile,Fecha 13,2025-05-31 00:00:00,15.00,O'Higgins,Estadio Nacional,6,0,Victoria,42000,-,-,12000,3
-Universidad de Chile,Fecha 15,2025-06-21 00:00:00,15.00,Deportes Iquique,Estadio Nacional,3,1,Victoria,40000,-,-,12000,3
-Universidad de Chile,Fecha 18,2025-08-04 00:00:00,18.00,Cobresal,Estadio Nacional,0,1,Derrota,40000,-,-,12000,0
-Universidad de Chile,Fecha 19,2025-08-09 00:00:00,15.00,Unión Española,Estadio Nacional,4,1,Victoria,45000,-,-,16000,3
-Universidad de Chile,Fecha 20,2025-08-17 00:00:00,12.30,Audax Italiano,Estadio Nacional,1,3,Derrota,40000,-,-,12000,0
-Universidad de Chile,Fecha 21,2025-11-05 00:00:00,17.30,Everton,Estadio Nacional,2,0,Victoria,42000,-,-,12000,3
-Universidad de Chile,Fecha 24,2025-10-13 00:00:00,16.00,Palestino,Estadio Nacional,2,1,Victoria,40000,-,-,12000,3
-Universidad de Chile,Fecha 27,2025-11-09 00:00:00,17.30,Deportes Limache,Estadio Nacional,4,3,Victoria,40000,-,-,13000,3
-Universidad de Chile,Fecha 29,2025-12-02 00:00:00,18.00,Coquimbo Unido,Estadio Nacional,1,1,Empate,45000,-,-,18000,1
-Universidad Católica,Fecha 1,2025-02-17 00:00:00,18.00,Audax Italiano,Estadio Santa Laura,3,1,Victoria,12000,-,-,8000,3
-Universidad Católica,Fecha 3,2025-03-01 00:00:00,18.00,Deportes Iquique,Estadio Santa Laura,1,0,Victoria,12000,-,-,8000,3
-Universidad Católica,Fecha 5,2025-07-06 00:00:00,P/D,Colo-Colo,Estadio Santa Laura,2,0,Victoria,12000,-,-,8000,3
-Universidad Católica,Fecha 8,2025-04-19 00:00:00,17.30,Deportes Limache,Estadio San Carlos de Apoquindo,2,1,Victoria,20000,-,-,10000,3
-Universidad Católica,Fecha 9,2025-04-25 00:00:00,20.30,Everton,Estadio San Carlos de Apoquindo,6,0,Victoria,20000,-,-,10000,3
-Universidad Católica,Fecha 12,2025-05-25 00:00:00,17.30,Deportes La Serena,Estadio San Carlos de Apoquindo,1,3,Derrota,20000,-,-,10000,0
-Universidad Católica,Fecha 14,2025-06-14 00:00:00,15.00,Huachipato,Estadio San Carlos de Apoquindo,1,0,Victoria,20000,-,-,10000,3
-Universidad Católica,Fecha 17,2025-07-27 00:00:00,15.00,Coquimbo Unido,Estadio San Carlos de Apoquindo,0,3,Derrota,20000,-,-,10000,0
-Universidad Católica,Fecha 19,2025-10-09 00:00:00,20.30,Ñublense,Estadio San Carlos de Apoquindo,1,0,Victoria,20000,-,-,10000,3
-Universidad Católica,Fecha 21,2025-08-23 00:00:00,20.00,Unión Española,Estadio San Carlos de Apoquindo,2,0,Victoria,20000,-,-,10000,3
-Universidad Católica,Fecha 22,2025-08-30 00:00:00,17.30,Cobresal,Estadio San Carlos de Apoquindo,2,1,Victoria,20000,-,-,10000,3
-Universidad Católica,Fecha 25,2025-10-26 00:00:00,12.30,Universidad de Chile,Estadio San Carlos de Apoquindo,1,0,Victoria,20000,-,-,10000,3
-Universidad Católica,Fecha 26,2025-11-02 00:00:00,17.30,O'Higgins,Estadio San Carlos de Apoquindo,0,2,Derrota,20000,-,-,15000,0
-Universidad Católica,Fecha 28,2025-11-22 00:00:00,20.30,Palestino,Estadio San Carlos de Apoquindo,2,1,Victoria,20000,-,-,10000,3
-Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadio San Carlos de Apoquindo,2,1,Victoria,20000,-,-,15000,3`;
+  const CSV_2025 = `Equipo,Fecha N°,Fecha,Hora,Rival,Estadio,Goles Local,Goles Visita,Resultado,Puntos,Aforo Autorizado,Público Controlado,% Ocupación,Precio Más Bajo (CLP)
+Colo-Colo,Fecha 2,2025-02-24,20:00,O'Higgins,Estadio Monumental,0,1,Derrota,0,40000,36545,0.913625,9000
+Colo-Colo,Fecha 4,2025-02-09,20:30,Everton,Estadio Monumental,2,0,Victoria,3,40000,34450,0.86125,9000
+Colo-Colo,Fecha 6,2025-03-27,18:15,Palestino,Estadio Monumental,1,1,Empate,1,35000,27121,0.774886,9000
+Colo-Colo,Fecha 9,2025-04-26,20:00,Coquimbo Unido,Estadio Monumental,2,0,Victoria,3,30000,17756,0.591867,9000
+Colo-Colo,Fecha 11,2025-05-19,18:00,Ñublense,Estadio Monumental,2,2,Empate,1,30000,16965,0.5655,9000
+Colo-Colo,Fecha 12,2025-05-24,17:30,Unión Española,Estadio Monumental,4,1,Victoria,3,30000,22597,0.753233,9000
+Colo-Colo,Fecha 14,2025-06-17,18:00,Cobresal,Estadio Monumental,4,0,Victoria,3,30000,26752,0.891733,9000
+Colo-Colo,Fecha 16,2025-07-19,15:00,Deportes La Serena,Estadio Monumental,2,1,Victoria,3,30000,24003,0.8001,9000
+Colo-Colo,Fecha 18,2025-08-03,15:00,Huachipato,Estadio Monumental,2,2,Empate,1,30000,25585,0.852833,9000
+Colo-Colo,Fecha 20,2025-08-16,15:00,Universidad Católica,Estadio Monumental,1,4,Derrota,0,38000,32284,0.849579,15000
+Colo-Colo,Fecha 22,2025-08-31,15:00,Universidad de Chile,Estadio Monumental,1,0,Victoria,3,40000,39222,0.98055,15000
+Colo-Colo,Fecha 23,2025-09-26,19:00,Deportes Iquique,Estadio Monumental,4,0,Victoria,3,32000,19994,0.624812,9000
+Colo-Colo,Fecha 25,2025-10-27,18:00,Deportes Limache,Estadio Monumental,2,2,Empate,1,30000,21043,0.701433,9000
+Colo-Colo,Fecha 30,2025-12-07,18:00,Audax Italiano,Estadio Monumental,1,2,Derrota,0,36000,35000,0.972222,9000
+Universidad de Chile,Fecha 1,2025-02-15,20:30,Ñublense,Estadio Nacional,5,0,Victoria,3,45000,35345,0.785444,12000
+Universidad de Chile,Fecha 2,2025-02-23,20:30,Unión La Calera,Estadio Nacional,1,0,Victoria,3,45000,40167,0.8926,12000
+Universidad de Chile,Fecha 7,2025-07-12,15:00,Colo-Colo,Estadio Nacional,2,1,Victoria,3,45000,45000,1.0,12000
+Universidad de Chile,Fecha 8,2025-04-17,18:00,Deportes La Serena,Estadio Nacional,3,1,Victoria,3,45000,32752,0.727822,12000
+Universidad de Chile,Fecha 10,2025-05-02,17:30,Universidad Católica,Estadio Nacional,1,0,Victoria,3,45000,43852,0.974489,12000
+Universidad de Chile,Fecha 11,2025-05-18,18:30,Huachipato,Estadio Nacional,5,1,Victoria,3,45000,33114,0.735867,12000
+Universidad de Chile,Fecha 13,2025-05-31,15:00,O'Higgins,Estadio Nacional,6,0,Victoria,3,45000,33269,0.739311,12000
+Universidad de Chile,Fecha 15,2025-06-21,15:00,Deportes Iquique,Estadio Nacional,3,1,Victoria,3,45000,31477,0.699489,12000
+Universidad de Chile,Fecha 18,2025-08-04,18:00,Cobresal,Estadio Nacional,0,1,Derrota,0,40000,26521,0.663025,12000
+Universidad de Chile,Fecha 19,2025-08-09,15:00,Unión Española,Estadio Nacional,4,1,Victoria,3,45000,39499,0.877756,16000
+Universidad de Chile,Fecha 20,2025-08-17,12:30,Audax Italiano,Estadio Nacional,1,3,Derrota,0,45000,36945,0.821,12000
+Universidad de Chile,Fecha 21,2025-11-05,17:30,Everton,Estadio Nacional,2,0,Victoria,3,18000,10542,0.585667,12000
+Universidad de Chile,Fecha 24,2025-10-13,16:00,Palestino,Estadio Nacional,2,1,Victoria,3,18000,10576,0.587556,12000
+Universidad de Chile,Fecha 27,2025-11-09,17:30,Deportes Limache,Estadio Nacional,4,3,Victoria,3,18000,15000,0.833333,13000
+Universidad de Chile,Fecha 29,2025-12-02,18:00,Coquimbo Unido,Estadio Nacional,1,1,Empate,1,18000,14854,0.825222,18000
+Universidad Católica,Fecha 1,2025-02-17,18:00,Audax Italiano,Estadio Santa Laura,3,1,Victoria,3,10000,6499,0.6499,8000
+Universidad Católica,Fecha 3,2025-03-01,18:00,Deportes Iquique,Estadio Santa Laura,1,0,Victoria,3,10000,7827,0.7827,8000
+Universidad Católica,Fecha 5,2025-07-06,15:00,Colo-Colo,Estadio Santa Laura,2,0,Victoria,3,16000,12807,0.800438,8000
+Universidad Católica,Fecha 8,2025-04-19,17:30,Deportes Limache,Estadio Sausalito,2,1,Victoria,3,10000,6518,0.6518,10000
+Universidad Católica,Fecha 9,2025-04-25,20:30,Everton,Estadio Bicentenario de La Florida,6,0,Victoria,3,10000,6541,0.6541,10000
+Universidad Católica,Fecha 12,2025-05-25,17:30,Deportes La Serena,Estadio Santa Laura,1,3,Derrota,0,10000,10000,1.0,10000
+Universidad Católica,Fecha 14,2025-06-14,15:00,Huachipato,Estadio Santa Laura,1,0,Victoria,3,10000,6101,0.6101,10000
+Universidad Católica,Fecha 17,2025-07-27,15:00,Coquimbo Unido,Estadio Santa Laura,0,3,Derrota,0,12000,10820,0.901667,10000
+Universidad Católica,Fecha 19,2025-10-09,20:30,Ñublense,Estadio Claro Arena,1,0,Victoria,3,20000,15718,0.7859,10000
+Universidad Católica,Fecha 21,2025-08-23,20:00,Unión Española,Estadio Claro Arena,2,0,Victoria,3,20000,20000,1.0,10000
+Universidad Católica,Fecha 22,2025-08-30,17:30,Cobresal,Estadio Claro Arena,2,1,Victoria,3,20000,20000,1.0,10000
+Universidad Católica,Fecha 25,2025-10-26,12:30,Universidad de Chile,Estadio Claro Arena,1,0,Victoria,3,20000,20000,1.0,10000
+Universidad Católica,Fecha 26,2025-11-02,17:30,O'Higgins,Estadio Claro Arena,0,2,Derrota,0,20000,16957,0.84785,15000
+Universidad Católica,Fecha 28,2025-11-22,20:30,Palestino,Estadio Claro Arena,2,1,Victoria,3,20000,15832,0.7916,10000
+Universidad Católica,Fecha 30,2025-12-06,18:00,Unión La Calera,Estadio Claro Arena,2,1,Victoria,3,20000,16356,0.8178,15000`;
 
   // ORDEN ESTRICTO: 1. Colo-Colo, 2. Universidad de Chile, 3. Universidad Católica
   // COLORES: Colo-Colo Blanco (#FFFFFF), U. de Chile Rojo (#D62828), U. Católica Celeste (#1EAAF1)
@@ -462,7 +111,7 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
   const DAY_NAMES = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
 
   function parseCSV(text) {
-    const lines = text.trim().split(/\r?\n/);
+    const lines = text.replace(/^\uFEFF/, '').trim().split(/\r?\n/);
     const headers = lines[0].split(',');
     return lines.slice(1).map((line) => {
       const cols = line.split(',');
@@ -470,6 +119,7 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
       headers.forEach((h, i) => {
         row[h.trim()] = (cols[i] || '').trim();
       });
+      row.Equipo = row.Equipo || row['Equipo Local'] || '';
 
       row.fechaNum = parseInt((row['Fecha N°'] || '').replace(/\D+/g, ''), 10) || 0;
       row.aforoNum = parseInt(row['Aforo Autorizado'], 10) || 0;
@@ -488,7 +138,7 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
 
       if (row['Hora decimal']) {
         row.horaDec = parseFloat(row['Hora decimal']);
-      } else if (row['Hora'] && row['Hora'] !== 'P/D') {
+      } else if (row['Hora']) {
         const parts = row['Hora'].replace('.', ':').split(':');
         row.horaDec = parseInt(parts[0], 10) + (parseInt(parts[1] || '0', 10) / 60);
       } else {
@@ -500,9 +150,9 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
       row.diaSemana = row['Día de la semana'] || DAY_NAMES[utcDay];
       row.tipoDia = row['Tipo de día'] || ((utcDay === 0 || utcDay === 6) ? 'Fin de semana' : 'Día de semana');
       row.tipoPartido = row['Tipo de partido'] || (BIG_THREE.has(row.Rival) ? 'Clásico' : 'Regular');
-      row.horaTexto = row.Hora === 'P/D' ? 'P/D' : `${row.Hora.replace('.', ':')} hrs`;
+      row.horaTexto = `${row.Hora.replace('.', ':')} hrs`;
       row.horaPlot = row.horaDec === null ? 11.7 : row.horaDec;
-      row.forma = row.Hora === 'P/D' ? 'P/D' : row.tipoDia;
+      row.forma = row.tipoDia;
       row.aforoTexto = `${row.aforoNum.toLocaleString('es-CL')} personas`;
 
       return row;
@@ -542,7 +192,7 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
       { l: 'Equipo', v: m.Equipo },
       { l: 'Fecha N°', v: m['Fecha N°'] },
       { l: 'Fecha', v: m.fechaClean },
-      { l: 'Hora', v: m.Hora === 'P/D' ? 'P/D (Por definir)' : m.horaTexto },
+      { l: 'Hora', v: m.horaTexto },
       { l: 'Rival', v: m.Rival },
       { l: 'Estadio', v: m.Estadio },
       { l: 'Aforo Autorizado', v: m.aforoTexto }
@@ -699,7 +349,7 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
         const g = createSVG('g', {
           tabindex: 0,
           role: 'button',
-          'aria-label': `${m.Equipo} ${m['Fecha N°']} vs ${m.Rival}, ${m.Hora === 'P/D' ? 'P/D' : m.horaTexto}`,
+          'aria-label': `${m.Equipo} ${m['Fecha N°']} vs ${m.Rival}, ${m.horaTexto}`,
           style: 'cursor: pointer;'
         });
 
@@ -710,11 +360,11 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
           }));
         }
 
-        if (m.Hora === 'P/D' || m.tipoDia === 'Día de semana') {
+        if (m.tipoDia === 'Día de semana') {
           const size = r + 1.5;
           g.appendChild(createSVG('polygon', {
             points: `${cx},${cy - size} ${cx + size},${cy} ${cx},${cy + size} ${cx - size},${cy}`,
-            fill: m.Hora === 'P/D' ? '#000000' : team.color,
+            fill: team.color,
             stroke: '#ffffff',
             'stroke-width': 1.8
           }));
@@ -793,8 +443,8 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
     const estadios25 = countBy(data2025, 'Estadio').sort((a, b) => b[1] - a[1]);
 
     s25.innerHTML =
-      renderBarBlock('Horarios programados (2025)', horas25.map(([h, c]) => [h === 'P/D' ? 'P/D (Por definir)' : `${h} hrs`, c]), data2025.length, (lbl) =>
-        lbl.includes('P/D') ? '#ffffff' : lbl.startsWith('18') || lbl.startsWith('17') ? '#ffd21f' : lbl.startsWith('20') || lbl.startsWith('19') ? '#D62828' : '#83a426'
+      renderBarBlock('Horarios programados (2025)', horas25.map(([h, c]) => [`${h} hrs`, c]), data2025.length, (lbl) =>
+        lbl.startsWith('18') || lbl.startsWith('17') ? '#ffd21f' : lbl.startsWith('20') || lbl.startsWith('19') ? '#D62828' : '#83a426'
       ) +
       renderBarBlock('Estadios y Aforo Autorizado (2025)', estadios25.map(([est, cnt]) => {
         const caps = data2025.filter((d) => d.Estadio === est).map((d) => d.aforoNum);
@@ -825,8 +475,7 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
   // 3. FACTOR HORARIO + RELOJ DESPERTADOR SINCRONIZADO CON SCROLL
   // =========================================================================
   function normalizeHourLabel(h) {
-    if (!h || h === 'P/D') return 'P/D';
-    return h.replace('.', ':');
+    return (h || '').replace('.', ':');
   }
 
   function renderHoursComparison(view) {
@@ -837,11 +486,11 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
 
     if (view === 'ocupacion') {
       if (titleEl) titleEl.textContent = 'Asistencia y ocupación por hora de inicio';
-      if (metaEl) metaEl.textContent = 'Promedio de público y % de ocupación según horario (Temporada 2024 · 45 partidos)';
+      if (metaEl) metaEl.textContent = 'Promedio de público y % de ocupación según horario (2024 y 2025 · 89 partidos)';
 
-      const all24 = data2024.filter((d) => d.publicoNum !== null && d.ocupacionNum !== null);
+      const allMatches = [...data2024, ...data2025].filter((d) => d.publicoNum !== null && d.ocupacionNum !== null);
       const hourMap = new Map();
-      all24.forEach((d) => {
+      allMatches.forEach((d) => {
         const k = normalizeHourLabel(d.Hora);
         if (!hourMap.has(k)) hourMap.set(k, []);
         hourMap.get(k).push(d);
@@ -884,11 +533,7 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
       map25.set(k, (map25.get(k) || 0) + 1);
     });
 
-    const allKeys = Array.from(new Set([...map24.keys(), ...map25.keys()])).sort((a, b) => {
-      if (a === 'P/D') return 1;
-      if (b === 'P/D') return -1;
-      return a.localeCompare(b);
-    });
+    const allKeys = Array.from(new Set([...map24.keys(), ...map25.keys()])).sort((a, b) => a.localeCompare(b));
 
     const maxVal = Math.max(
       ...allKeys.map((k) => Math.max(map24.get(k) || 0, map25.get(k) || 0)),
@@ -898,7 +543,7 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
     container.innerHTML = allKeys.map((k) => {
       const v24 = map24.get(k) || 0;
       const v25 = map25.get(k) || 0;
-      const label = k === 'P/D' ? 'P/D' : `${k} hrs`;
+      const label = `${k} hrs`;
 
       const bar24 = view === '2025' ? '' : `
         <div class="hour-bar-line">
@@ -979,8 +624,7 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
   // =========================================================================
   function renderAforoAsistencia(viewMode) {
     const container = document.getElementById('aforo-asistencia-viz');
-    const inspector = document.getElementById('aforo-asistencia-inspector');
-    if (!container || !inspector) return;
+    if (!container) return;
 
     const subset = viewMode === '2024'
       ? data2024
@@ -1050,7 +694,7 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
               <span class="bar-row-num" style="color:var(--text-subtle);">0/${st.n} publ.</span>
             </div>
             <div class="bar-track bar-track--dashed"></div>
-            <div class="price-note">Pendiente por portal de transparencia</div>
+            <div class="price-note">Sin dato publicado</div>
           </div>
         `;
 
@@ -1078,22 +722,6 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
       `;
     }).join('');
 
-    const updateAforoInspector = (st) => {
-      const rangeStr = st.minAforo === st.maxAforo
-        ? `${fmtNum(st.maxAforo)} pers.`
-        : `${fmtNum(st.minAforo)} a ${fmtNum(st.maxAforo)} pers.`;
-      const attSummary = st.avgPublico !== null
-        ? `${fmtNum(st.avgPublico)} pers. prom. · ${st.avgOcup.toFixed(1).replace('.', ',')}% (${st.publishedAtt}/${st.n} part.)`
-        : `0 de ${st.n} publicados (sin dato)`;
-      inspector.innerHTML = `
-        <div><span class="inspector-label">Equipo (${periodLabel})</span><span class="inspector-val" style="color:${st.team.textColor};">${st.team.name}</span></div>
-        <div><span class="inspector-label">Recinto(s) de local</span><span class="inspector-val">${st.stadiums}</span></div>
-        <div><span class="inspector-label">Aforo promedio / rango</span><span class="inspector-val">${fmtNum(st.avgAforo)} pers. (${rangeStr})</span></div>
-        <div><span class="inspector-label">Cupo acumulado autorizado</span><span class="inspector-val">${fmtNum(st.sumAforo)} entradas en ${st.n} part.</span></div>
-        <div><span class="inspector-label">Asistencia real y % ocupación</span><span class="inspector-val" style="color:var(--yellow);">${attSummary}</span></div>
-      `;
-    };
-
     const cards = container.querySelectorAll('.aforo-club-card');
     cards.forEach((card) => {
       const idx = parseInt(card.getAttribute('data-aforo-idx'), 10);
@@ -1117,7 +745,6 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
         cards.forEach((c) => c.classList.remove('is-active'));
         card.classList.add('is-active');
         if (e) showHoverTooltip(e, tipHtml);
-        updateAforoInspector(st);
       };
 
       card.addEventListener('mouseenter', activate);
@@ -1126,11 +753,6 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
       card.addEventListener('focus', () => activate(null));
       card.addEventListener('click', activate);
     });
-
-    const defaultIdx = stats.findIndex((s) => s.avgPublico !== null);
-    const activeIdx = defaultIdx >= 0 ? defaultIdx : 0;
-    if (cards[activeIdx]) cards[activeIdx].classList.add('is-active');
-    updateAforoInspector(stats[activeIdx]);
   }
 
   document.querySelectorAll('[data-aforo-view]').forEach((btn) => {
@@ -1142,29 +764,45 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
   });
 
   // =========================================================================
-  // 4B. GRAFICO 5: ASISTENCIA DEPENDIENDO DEL RIVAL (TEMPORADA 2024)
+  // 4B. GRAFICO 5: ASISTENCIA DEPENDIENDO DEL RIVAL (2024 Y 2025)
   // =========================================================================
   let rivalMetricState = 'ocupacion';
   let rivalTeamState = 'Todos';
+  let rivalSeasonState = 'all';
 
-  function renderRivalAttendance(metricMode, teamFilter) {
+  function renderRivalAttendance(metricMode, teamFilter, seasonFilter) {
     if (metricMode) rivalMetricState = metricMode;
     if (teamFilter) rivalTeamState = teamFilter;
+    if (seasonFilter) rivalSeasonState = seasonFilter;
 
     const container = document.getElementById('rival-attendance-viz');
-    const inspector = document.getElementById('rival-attendance-inspector');
-    if (!container || !inspector) return;
+    const legendScope = document.getElementById('rival-legend-scope');
+    if (!container) return;
 
-    const subset24 = data2024.filter((d) =>
+    const basePool = rivalSeasonState === '2024'
+      ? data2024
+      : rivalSeasonState === '2025'
+        ? data2025
+        : [...data2024, ...data2025];
+
+    const subset = basePool.filter((d) =>
       d.publicoNum !== null &&
       d.ocupacionNum !== null &&
       (rivalTeamState === 'Todos' || d.Equipo === rivalTeamState)
     );
-    if (!subset24.length) return;
+    if (!subset.length) return;
 
-    const clubAvgPub = Math.round(subset24.reduce((s, d) => s + d.publicoNum, 0) / subset24.length);
+    if (legendScope) {
+      const seasonTxt = rivalSeasonState === '2024'
+        ? 'Temporada 2024'
+        : rivalSeasonState === '2025'
+          ? 'Temporada 2025'
+          : 'Temporadas 2024 y 2025';
+      legendScope.textContent = `${seasonTxt} · ${subset.length} partidos de local`;
+    }
+
     const byRival = new Map();
-    subset24.forEach((d) => {
+    subset.forEach((d) => {
       if (!byRival.has(d.Rival)) byRival.set(d.Rival, []);
       byRival.get(d.Rival).push(d);
     });
@@ -1177,12 +815,15 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
       const isClasico = matches.some((m) => m.tipoPartido === 'Clásico');
       const dates = matches.map((m) => {
         const shortTeam = m.Equipo === 'Universidad de Chile' ? 'U. de Chile' : (m.Equipo === 'Universidad Católica' ? 'U. Católica' : 'Colo-Colo');
+        const yr = m.fechaClean.slice(2, 4);
         const oStr = m.ocupacionNum.toFixed(1).replace('.', ',');
+        const priceBit = m.precioNum !== null ? ` · $${fmtNum(m.precioNum)}` : '';
         return rivalTeamState === 'Todos'
-          ? `${shortTeam} (${m['Fecha N°']}: ${fmtNum(m.publicoNum)} · ${oStr}%)`
-          : `${m['Fecha N°']} (${m.Hora} · ${m.Resultado} · $${fmtNum(m.precioNum)})`;
+          ? `${shortTeam} '${yr} (${m['Fecha N°']}: ${fmtNum(m.publicoNum)} · ${oStr}%)`
+          : `'${yr} ${m['Fecha N°']} (${m.Hora} · ${m.Resultado}${priceBit})`;
       }).join(' · ');
-      const prices = Array.from(new Set(matches.filter((m) => m.precioNum !== null).map((m) => `$${fmtNum(m.precioNum)}`))).join(' – ');
+      const uniquePrices = Array.from(new Set(matches.filter((m) => m.precioNum !== null).map((m) => `$${fmtNum(m.precioNum)}`)));
+      const prices = uniquePrices.length ? `${uniquePrices.join(' – ')} CLP` : 'Sin dato informado';
       return { rival, n, matches, avgPub, avgAforo, avgOcup, isClasico, dates, prices };
     }).sort((a, b) => rivalMetricState === 'publico' ? (b.avgPub - a.avgPub) : (b.avgOcup - a.avgOcup || b.avgPub - a.avgPub));
 
@@ -1192,7 +833,7 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
       const pctBar = rivalMetricState === 'publico'
         ? Math.round((r.avgPub / maxPubScale) * 100)
         : Math.min(100, r.avgOcup);
-      const barColor = r.isClasico ? '#ffd21f' : (r.avgOcup >= 88 ? '#83a426' : r.avgOcup >= 78 ? '#1EAAF1' : '#D62828');
+      const barColor = r.isClasico ? '#ffd21f' : (r.avgOcup >= 85 ? '#83a426' : r.avgOcup >= 76 ? '#1EAAF1' : '#D62828');
       const ocupStr = r.avgOcup.toFixed(1).replace('.', ',') + '%';
       const primaryTxt = rivalMetricState === 'publico'
         ? `${fmtNum(r.avgPub)} pers. (${ocupStr})`
@@ -1215,18 +856,8 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
       `;
     }).join('');
 
-    const scopeLabel = rivalTeamState === 'Todos' ? 'Temporada 2024 (45 part.)' : `${rivalTeamState} 2024`;
-
-    const updateRivalInspector = (r) => {
-      const diff = r.avgPub - clubAvgPub;
-      const diffTxt = `${diff >= 0 ? '+' : ''}${fmtNum(diff)} vs prom. (${fmtNum(clubAvgPub)})`;
-      inspector.innerHTML = `
-        <div><span class="inspector-label">Rival · ${scopeLabel}</span><span class="inspector-val" style="color:${r.isClasico ? 'var(--yellow)' : 'var(--text)'};">${r.rival}</span></div>
-        <div><span class="inspector-label">Público controlado prom.</span><span class="inspector-val">${fmtNum(r.avgPub)} pers. (${diffTxt})</span></div>
-        <div><span class="inspector-label">% Ocupación / Aforo prom.</span><span class="inspector-val">${r.avgOcup.toFixed(1).replace('.', ',')}% de ${fmtNum(r.avgAforo)} cupos</span></div>
-        <div><span class="inspector-label">Detalle de partidos · Precio mín.</span><span class="inspector-val">${r.dates} · ${r.prices} CLP</span></div>
-      `;
-    };
+    const seasonScope = rivalSeasonState === '2024' ? '2024' : rivalSeasonState === '2025' ? '2025' : '2024–2025';
+    const scopeLabel = rivalTeamState === 'Todos' ? `Torneos ${seasonScope} (${subset.length} part.)` : `${rivalTeamState} (${seasonScope})`;
 
     const rowEls = container.querySelectorAll('.rival-row');
     rowEls.forEach((el) => {
@@ -1238,7 +869,7 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
         <div class="hover-tooltip-row"><span class="hover-tooltip-key">Público controlado:</span><span class="hover-tooltip-val">${fmtNum(r.avgPub)} pers.</span></div>
         <div class="hover-tooltip-row"><span class="hover-tooltip-key">Aforo autorizado:</span><span class="hover-tooltip-val">${fmtNum(r.avgAforo)} pers.</span></div>
         <div class="hover-tooltip-row"><span class="hover-tooltip-key">% Ocupación:</span><span class="hover-tooltip-val" style="color:#ffd21f;">${ocupStr}</span></div>
-        <div class="hover-tooltip-row"><span class="hover-tooltip-key">Precio más bajo:</span><span class="hover-tooltip-val">${r.prices} CLP</span></div>
+        <div class="hover-tooltip-row"><span class="hover-tooltip-key">Precio más bajo:</span><span class="hover-tooltip-val">${r.prices}</span></div>
         <div class="hover-tooltip-note">${r.dates}</div>
       `;
 
@@ -1246,7 +877,6 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
         rowEls.forEach((n) => n.classList.remove('is-active'));
         el.classList.add('is-active');
         if (e) showHoverTooltip(e, tipHtml);
-        updateRivalInspector(r);
       };
 
       el.addEventListener('mouseenter', activate);
@@ -1255,16 +885,21 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
       el.addEventListener('focus', () => activate(null));
       el.addEventListener('click', activate);
     });
-
-    if (rowEls[0]) rowEls[0].classList.add('is-active');
-    updateRivalInspector(rows[0]);
   }
+
+  document.querySelectorAll('[data-rival-season]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-rival-season]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderRivalAttendance(null, null, btn.getAttribute('data-rival-season'));
+    });
+  });
 
   document.querySelectorAll('[data-rival-metric]').forEach((btn) => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('[data-rival-metric]').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
-      renderRivalAttendance(btn.getAttribute('data-rival-metric'), null);
+      renderRivalAttendance(btn.getAttribute('data-rival-metric'), null, null);
     });
   });
 
@@ -1272,7 +907,7 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
     btn.addEventListener('click', () => {
       document.querySelectorAll('[data-rival-team]').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
-      renderRivalAttendance(null, btn.getAttribute('data-rival-team'));
+      renderRivalAttendance(null, btn.getAttribute('data-rival-team'), null);
     });
   });
 
@@ -1291,14 +926,6 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
     const avgCC = avg(cc24);
     const avgU = avg(u24);
     const avgUC = avg(uc24);
-
-    const sampleRows24 = [
-      { club: 'Colo-Colo', match: 'Regular (13 partidos) · Monumental', price: 7000 },
-      { club: 'Colo-Colo', match: 'Clásicos (U. de Chile / UC) · Monumental', price: 10000 },
-      { club: 'U. de Chile', match: 'Todos los partidos (15/15) · Nacional', price: 11000 },
-      { club: 'U. Católica', match: 'Regular (13 partidos) · Santa Laura / La Florida', price: 11000 },
-      { club: 'U. Católica', match: 'Clásicos (Colo-Colo / U. de Chile) · Santa Laura', price: 13500 }
-    ];
 
     container.innerHTML = `
       <div class="bar-row">
@@ -1327,85 +954,50 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
         <div class="bar-track"><div class="bar-fill" style="width:${(avgUC / 18000) * 100}%;background:var(--celeste);"></div></div>
         <p class="price-note">Rango: $11.000 CLP (13 partidos) a $13.500 CLP (clásicos vs Colo-Colo y U. de Chile)</p>
       </div>
-
-      <table class="price-table" aria-label="Resumen de precios más bajos 2024 en CLP">
-        <thead>
-          <tr>
-            <th>Equipo</th>
-            <th>Tramo / Estadio</th>
-            <th>Precio Más Bajo (CLP)</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${sampleRows24.map((r) => `
-            <tr>
-              <td>${r.club}</td>
-              <td>${r.match}</td>
-              <td class="price-cell-highlight">$${fmtNum(r.price)} CLP</td>
-            </tr>
-          `).join('')}
-        </tbody>
-      </table>
     `;
   }
 
   function renderPrice2025() {
     const container = document.getElementById('price-2025-viz');
+    if (!container) return;
+
+    const ccPrices = data2025.filter((d) => d.Equipo === 'Colo-Colo' && d.precioNum !== null);
     const uChilePrices = data2025.filter((d) => d.Equipo === 'Universidad de Chile' && d.precioNum !== null);
     const ucPrices = data2025.filter((d) => d.Equipo === 'Universidad Católica' && d.precioNum !== null);
     const avg = (arr) => Math.round(arr.reduce((s, x) => s + x.precioNum, 0) / arr.length);
 
-    const highlightRows = [
-      ...uChilePrices.filter((d, i) => i === 0 || d.precioNum > 12000).slice(0, 4),
-      ...ucPrices.filter((d, i) => i === 0 || i === 3 || d.precioNum >= 15000).slice(0, 4)
-    ];
+    const avgCC = avg(ccPrices);
+    const avgU = avg(uChilePrices);
+    const avgUC = avg(ucPrices);
 
     // ORDEN ESTRICTO: Colo-Colo -> U. de Chile -> U. Católica
     container.innerHTML = `
       <div class="bar-row">
         <div class="bar-row-head">
           <span class="bar-row-label" style="color: var(--colo); font-weight:700;">Colo-Colo (Estadio Monumental)</span>
-          <span class="bar-row-num">Sin dato informado en 2025</span>
+          <span class="bar-row-num">Prom. $${fmtNum(avgCC)} CLP</span>
         </div>
-        <div class="bar-track bar-track--dashed"></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${(avgCC / 18000) * 100}%;background:var(--colo);"></div></div>
+        <p class="price-note">Rango: $9.000 CLP (12 partidos) a $15.000 CLP (clásicos vs U. de Chile y UC)</p>
       </div>
 
       <div class="bar-row bar-row--spaced">
         <div class="bar-row-head">
           <span class="bar-row-label" style="color: var(--red-bright); font-weight:700;">Universidad de Chile (Estadio Nacional)</span>
-          <span class="bar-row-num">Prom. $${fmtNum(avg(uChilePrices))} CLP</span>
+          <span class="bar-row-num">Prom. $${fmtNum(avgU)} CLP</span>
         </div>
-        <div class="bar-track"><div class="bar-fill" style="width:${(avg(uChilePrices) / 18000) * 100}%;background:var(--red);"></div></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${(avgU / 18000) * 100}%;background:var(--red);"></div></div>
         <p class="price-note">Rango: $12.000 CLP (12 partidos) a $18.000 CLP (vs Coquimbo Unido)</p>
       </div>
 
       <div class="bar-row bar-row--spaced">
         <div class="bar-row-head">
-          <span class="bar-row-label" style="color: var(--celeste); font-weight:700;">Universidad Católica (Santa Laura → San Carlos)</span>
-          <span class="bar-row-num">Prom. $${fmtNum(avg(ucPrices))} CLP</span>
+          <span class="bar-row-label" style="color: var(--celeste); font-weight:700;">Universidad Católica (Santa Laura / Sausalito / Claro Arena)</span>
+          <span class="bar-row-num">Prom. $${fmtNum(avgUC)} CLP</span>
         </div>
-        <div class="bar-track"><div class="bar-fill" style="width:${(avg(ucPrices) / 18000) * 100}%;background:var(--celeste);"></div></div>
-        <p class="price-note">Rango: $8.000 CLP (Santa Laura) → $10.000 a $15.000 CLP (San Carlos)</p>
+        <div class="bar-track"><div class="bar-fill" style="width:${(avgUC / 18000) * 100}%;background:var(--celeste);"></div></div>
+        <p class="price-note">Rango: $8.000 CLP (Santa Laura) → $10.000 a $15.000 CLP (Sausalito, La Florida y Claro Arena)</p>
       </div>
-
-      <table class="price-table" aria-label="Ejemplos de precios más bajos 2025 en CLP">
-        <thead>
-          <tr>
-            <th>Equipo</th>
-            <th>Partido / Estadio</th>
-            <th>Precio Más Bajo (CLP)</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${highlightRows.map((r) => `
-            <tr>
-              <td>${r.Equipo === 'Universidad de Chile' ? 'U. de Chile' : 'U. Católica'}</td>
-              <td>${r['Fecha N°']} vs ${r.Rival} · <span style="color:var(--text-subtle);">${r.Estadio.replace('Estadio ', '')}</span></td>
-              <td class="price-cell-highlight">$${fmtNum(r.precioNum)} CLP</td>
-            </tr>
-          `).join('')}
-        </tbody>
-      </table>
     `;
   }
 
@@ -1693,11 +1285,38 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
     const maxPriceAll = allPrices.length ? Math.max(...allPrices) : null;
 
     const totalPtsPct = Math.round(perTeam.reduce((s, t) => s + t.ptsPct, 0) / perTeam.length);
+    const rivalMap = new Map();
+    subset.filter((d) => d.ocupacionNum !== null).forEach((d) => {
+      if (!rivalMap.has(d.Rival)) rivalMap.set(d.Rival, []);
+      rivalMap.get(d.Rival).push(d.ocupacionNum);
+    });
+    const rivalAvgs = Array.from(rivalMap.entries()).map(([rival, arr]) => ({
+      rival,
+      ocup: arr.reduce((a, b) => a + b, 0) / arr.length
+    })).sort((a, b) => b.ocup - a.ocup);
+    const topRival = rivalAvgs[0];
+    const botRival = rivalAvgs[rivalAvgs.length - 1];
+    const clasicoMatches = subset.filter((d) => d.tipoPartido === 'Clásico' && d.ocupacionNum !== null);
+    const avgClasicoAll = clasicoMatches.length
+      ? (clasicoMatches.reduce((s, d) => s + d.ocupacionNum, 0) / clasicoMatches.length)
+      : 0;
+    const noonMatches = subset.filter((d) => d.horaDec === 12.5 && d.ocupacionNum !== null);
+    const avgNoon = noonMatches.length ? (noonMatches.reduce((s, d) => s + d.ocupacionNum, 0) / noonMatches.length) : 0;
+    const h19Matches = subset.filter((d) => d.horaDec === 19 && d.ocupacionNum !== null);
+    const avgH19 = h19Matches.length ? (h19Matches.reduce((s, d) => s + d.ocupacionNum, 0) / h19Matches.length) : 0;
+    const topOcupTeam = [...perTeam].sort((a, b) => (b.avgOcup || 0) - (a.avgOcup || 0))[0];
+    const topPtsTeam = [...perTeam].sort((a, b) => b.ptsPct - a.ptsPct)[0];
+
+    const priceNoteTxt = viewMode === '2024'
+      ? 'En 2024 Colo-Colo cobró desde $7.000, la U mantuvo $11.000 fijos y la UC llegó a $13.500.'
+      : viewMode === '2025'
+        ? 'En 2025 Colo-Colo cobró $9.000 en duelos regulares y $15.000 en clásicos, la U osciló entre $12.000 y $18.000 y la UC pasó de $8.000 en Santa Laura a $10.000–$15.000 en Claro Arena.'
+        : 'Las entradas mínimas fueron desde $7.000 en 2024 hasta $18.000 en el cierre de 2025.';
 
     const rankedFactors = [
       {
         id: 'aforo',
-        tag: 'Techo físico',
+        tag: 'Aforo permitido',
         title: 'Aforo autorizado',
         metric: `${fmtNum(aforoGap)} cupos de brecha`,
         score: 96,
@@ -1708,13 +1327,13 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
         id: 'rival',
         tag: 'Atractivo',
         title: 'Rival y clásicos',
-        metric: '67,4% a 100% ocup.',
+        metric: `${botRival.ocup.toFixed(1).replace('.', ',')}% a ${topRival.ocup.toFixed(1).replace('.', ',')}% ocup.`,
         score: 86,
         clubs: perTeam.map((t) => ({
           team: t.team,
-          val: t.avgClasicoOcup !== null ? `${t.avgClasicoOcup.toFixed(1).replace('.', ',')}% en clásicos` : 'Clásicos en tarde'
+          val: `${t.avgClasicoOcup.toFixed(1).replace('.', ',')}% en clásicos`
         })),
-        note: 'En 2024 los clásicos superaron el 90%–100% en los tres estadios, mientras rivales de menor arrastre bajaron a 57%–69%.'
+        note: `Los clásicos promediaron ${avgClasicoAll.toFixed(1).replace('.', ',')}% de ocupación (${topRival.rival}: ${topRival.ocup.toFixed(1).replace('.', ',')}%), frente al piso de ${botRival.ocup.toFixed(1).replace('.', ',')}% ante ${botRival.rival}.`
       },
       {
         id: 'horario',
@@ -1723,7 +1342,7 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
         metric: `${weekdayPct}% sem. · ${nightPct}% noche`,
         score: 74,
         clubs: perTeam.map((t) => ({ team: t.team, val: `${t.weekday}/${t.n} sem · ${t.night} noche` })),
-        note: 'Los duelos entre 12:30 y 16:00 hrs superaron el 93% de ocupación en 2024; a las 19:00 hrs cayeron a 73,9%.'
+        note: `La franja de las 12:30 hrs promedió ${avgNoon.toFixed(1).replace('.', ',')}% de ocupación frente al ${avgH19.toFixed(1).replace('.', ',')}% de las 19:00 hrs.`
       },
       {
         id: 'precio',
@@ -1732,7 +1351,7 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
         metric: minPriceAll ? `$${fmtNum(minPriceAll)} – $${fmtNum(maxPriceAll)}` : 'Sin dato',
         score: viewMode === '2024' ? 54 : 62,
         clubs: perTeam.map((t) => ({ team: t.team, val: t.avgPrice ? `$${fmtNum(t.avgPrice)} prom.` : 'Sin dato' })),
-        note: 'En 2024 Colo-Colo cobró desde $7.000, la U mantuvo $11.000 fijos y la UC llegó a $13.500; en 2025 subió hasta $18.000.'
+        note: priceNoteTxt
       },
       {
         id: 'rendimiento',
@@ -1742,9 +1361,9 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
         score: 44,
         clubs: perTeam.map((t) => ({
           team: t.team,
-          val: t.avgOcup !== null ? `${t.ptsPct}% pts · ${t.avgOcup.toFixed(1).replace('.', ',')}% ocup.` : `${t.ptsPct}% (${t.losses} derr.)`
+          val: `${t.ptsPct}% pts · ${t.avgOcup.toFixed(1).replace('.', ',')}% ocup.`
         })),
-        note: 'La U lideró la ocupación en 2024 (90,2%) pese a sumar menos puntos en casa que Colo-Colo (67% vs 76% de rendimiento).'
+        note: `${topOcupTeam.team.short} lideró la ocupación (${topOcupTeam.avgOcup.toFixed(1).replace('.', ',')}%, ${topOcupTeam.ptsPct}% pts), mientras ${topPtsTeam.team.short} encabezó el rendimiento (${topPtsTeam.ptsPct}% pts, ${topPtsTeam.avgOcup.toFixed(1).replace('.', ',')}% ocup.).`
       }
     ].sort((a, b) => b.score - a.score);
 
@@ -1992,6 +1611,147 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
   document.addEventListener('scroll', updateScrollState, { passive: true });
   window.addEventListener('resize', updateScrollState, { passive: true });
 
+  const PODIO_ASSETS = {
+    'Colo-Colo': {
+      cls: 'colo',
+      shieldCls: '',
+      img: '/assets/escudo-colo.png',
+      fb: 'public/assets/escudo-colo.png'
+    },
+    'Universidad de Chile': {
+      cls: 'uch',
+      shieldCls: 'podio-shield--uch',
+      img: '/assets/escudo-uch.png',
+      fb: 'public/assets/escudo-uch.png'
+    },
+    'Universidad Católica': {
+      cls: 'uc',
+      shieldCls: '',
+      img: '/assets/escudo-uc.png',
+      fb: 'public/assets/escudo-uc.png'
+    }
+  };
+
+  function computePodioStats(data) {
+    return TEAMS.map((team) => {
+      const matches = data.filter((d) => d.Equipo === team.name);
+      const v = matches.filter((d) => d.Resultado === 'Victoria').length;
+      const e = matches.filter((d) => d.Resultado === 'Empate').length;
+      const tot = matches.length;
+      const hasPts = matches.some((m) => m.puntosNum !== null);
+      const pts = hasPts ? matches.reduce((s, m) => s + (m.puntosNum || 0), 0) : (v * 3 + e);
+      const rendimiento = +((pts / (tot * 3)) * 100).toFixed(1);
+      const pubMatches = matches.filter((m) => m.ocupacionNum !== null && m.publicoNum !== null);
+      const asistencia = pubMatches.length
+        ? Math.round(pubMatches.reduce((s, m) => s + m.publicoNum, 0) / pubMatches.length)
+        : 0;
+      const ocupacion = pubMatches.length
+        ? +(pubMatches.reduce((s, m) => s + m.ocupacionNum, 0) / pubMatches.length).toFixed(1)
+        : 0;
+      return {
+        team: team.name,
+        short: team.short,
+        rendimiento,
+        asistencia,
+        ocupacion,
+        rendTxt: `${rendimiento.toFixed(1).replace('.', ',')}%`,
+        asisTxt: fmtNum(asistencia),
+        ocupTxt: `${ocupacion.toFixed(1).replace('.', ',')}%`
+      };
+    });
+  }
+
+  function renderCompactPodio(year, data, containerId, criterio) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    const stats = computePodioStats(data).slice().sort((a, b) => b[criterio] - a[criterio]);
+    const slotOrder = [
+      { idx: 1, posClass: 'podio-col--left', rankClass: 'podio-bar--rank2', rankLabel: '2.º' },
+      { idx: 0, posClass: 'podio-col--center', rankClass: 'podio-bar--rank1', rankLabel: '1.º' },
+      { idx: 2, posClass: 'podio-col--right', rankClass: 'podio-bar--rank3', rankLabel: '3.º' }
+    ];
+
+    const valueFor = (st) => {
+      if (criterio === 'rendimiento') return st.rendTxt;
+      if (criterio === 'ocupacion') return st.ocupTxt;
+      return st.asisTxt;
+    };
+
+    const isFile = typeof window !== 'undefined' && window.location && window.location.protocol === 'file:';
+
+    const colsHtml = slotOrder.map((slot) => {
+      const st = stats[slot.idx];
+      const meta = PODIO_ASSETS[st.team];
+      const imgSrc = isFile ? meta.fb : meta.img;
+      return `
+        <div
+          class="podio-col ${slot.posClass}"
+          tabindex="0"
+          role="button"
+          aria-label="${st.team}: ${slot.rankLabel} puesto (${valueFor(st)})"
+          data-detail="${st.team} · Rendimiento: ${st.rendTxt} · Asistencia: ${st.asisTxt} · Ocupación: ${st.ocupTxt}"
+        >
+          <img
+            class="podio-shield ${meta.shieldCls}"
+            src="${imgSrc}"
+            onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${meta.fb}';}"
+            alt="Escudo ${st.team}"
+          />
+          <span class="podio-val">${valueFor(st)}</span>
+          <div class="podio-bar podio-bar--${meta.cls} ${slot.rankClass}">
+            <span class="podio-rank">${slot.rankLabel}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    const first = stats[0];
+    const defaultDetail = `<strong>${first.team}</strong> · Rend: ${first.rendTxt} · Asist: ${first.asisTxt} · Ocup: ${first.ocupTxt}`;
+
+    container.innerHTML = `
+      <div class="podio-stage">${colsHtml}</div>
+      <div class="podio-detail-line" aria-live="polite">${defaultDetail}</div>
+    `;
+
+    const detailEl = container.querySelector('.podio-detail-line');
+    container.querySelectorAll('.podio-col').forEach((col) => {
+      const update = () => {
+        const raw = col.getAttribute('data-detail') || '';
+        const parts = raw.split(' · ');
+        if (detailEl && parts.length) {
+          detailEl.innerHTML = `<strong>${parts[0]}</strong> · ${parts.slice(1).join(' · ')}`;
+        }
+      };
+      col.addEventListener('mouseenter', update);
+      col.addEventListener('focus', update);
+      col.addEventListener('click', update);
+    });
+  }
+
+  function setupCompactPodios() {
+    const state = { '2024': 'asistencia', '2025': 'asistencia' };
+    renderCompactPodio('2024', data2024, 'podio-2024-viz', state['2024']);
+    renderCompactPodio('2025', data2025, 'podio-2025-viz', state['2025']);
+
+    document.querySelectorAll('[data-podio-year]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const yr = btn.getAttribute('data-podio-year');
+        const crit = btn.getAttribute('data-podio-crit');
+        if (!yr || !crit) return;
+        state[yr] = crit;
+        document.querySelectorAll(`[data-podio-year="${yr}"]`).forEach((b) => {
+          b.classList.toggle('active', b === btn);
+        });
+        renderCompactPodio(
+          yr,
+          yr === '2024' ? data2024 : data2025,
+          yr === '2024' ? 'podio-2024-viz' : 'podio-2025-viz',
+          crit
+        );
+      });
+    });
+  }
+
   // =========================================================================
   // INICIALIZACION
   // =========================================================================
@@ -1999,10 +1759,11 @@ Universidad Católica,Fecha 30,2025-12-06 00:00:00,18.00,Unión La Calera,Estadi
     renderAforoAsistencia('both');
     renderResultsComparison(data2024, 'results-2024-viz', '2024');
     renderResultsComparison(data2025, 'results-2025-viz', '2025');
+    setupCompactPodios();
     renderProgrammingChart(2024, data2024, 'svg-prog-2024', 'inspector-2024', 'Todos');
     renderProgrammingChart(2025, data2025, 'svg-prog-2025', 'inspector-2025', 'Todos');
     renderProgrammingSummaries();
-    renderRivalAttendance('ocupacion', 'Todos');
+    renderRivalAttendance('ocupacion', 'Todos', 'all');
     renderHoursComparison('ocupacion');
     renderPrice2024();
     renderPrice2025();
