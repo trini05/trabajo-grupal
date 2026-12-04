@@ -1215,8 +1215,7 @@ Universidad Católica,Fecha 30,2025-12-06,18:00,Unión La Calera,Estadio Claro A
   // =========================================================================
   function renderSynthesisSection(viewMode) {
     const stageEl = document.getElementById('synthesis-podium-bars');
-    const inspector = document.getElementById('synthesis-inspector');
-    if (!stageEl || !inspector) return;
+    if (!stageEl) return;
 
     const subset = viewMode === '2024'
       ? data2024
@@ -1367,21 +1366,12 @@ Universidad Católica,Fecha 30,2025-12-06,18:00,Unión La Calera,Estadio Claro A
       }
     ].sort((a, b) => b.score - a.score);
 
-    const updateSynInspector = (factor, rankNum) => {
-      inspector.innerHTML = `
-        <div><span class="inspector-label">Podio #${rankNum} · ${viewLabel}</span><span class="inspector-val" style="color:var(--yellow);">${factor.title}</span></div>
-        ${factor.clubs.map((c) => `<div><span class="inspector-label" style="color:${c.team.textColor};">${c.team.short}</span><span class="inspector-val">${c.val}</span></div>`).join('')}
-        <div><span class="inspector-label">Por qué ocupa el ${rankNum}° lugar</span><span class="inspector-val">${factor.note}</span></div>
-      `;
-    };
-
     stageEl.innerHTML = rankedFactors.map((f, idx) => {
       const rank = idx + 1;
       const barH = Math.round((f.score / 100) * 185);
       return `
-        <div class="podium-bar-col podium-bar-col--${rank}" data-rank-idx="${idx}" tabindex="0" role="button" aria-label="${rank}° lugar: ${f.title}, peso ${f.score} de 100">
+        <div class="podium-bar-col podium-bar-col--${rank}" data-rank-idx="${idx}" tabindex="0" role="button" aria-label="${rank}° lugar: ${f.title}">
           <div class="podium-bar-well">
-            <div class="podium-bar-value">${f.score} pts</div>
             <div class="podium-bar-pillar" style="height:${barH}px;">
               <span class="podium-bar-rank">${rank}°</span>
               <span class="podium-bar-tag">${f.tag}</span>
@@ -1403,7 +1393,6 @@ Universidad Católica,Fecha 30,2025-12-06,18:00,Unión La Calera,Estadio Claro A
       const tipHtml = `
         <div class="hover-tooltip-title">${rank}° Lugar · ${factor.title}</div>
         <div class="hover-tooltip-row"><span class="hover-tooltip-key">Periodo:</span><span class="hover-tooltip-val">${viewLabel}</span></div>
-        <div class="hover-tooltip-row"><span class="hover-tooltip-key">Peso comparativo:</span><span class="hover-tooltip-val" style="color:#ffd21f;">${factor.score} / 100</span></div>
         <div class="hover-tooltip-row"><span class="hover-tooltip-key">Indicador:</span><span class="hover-tooltip-val">${factor.metric}</span></div>
         ${factor.clubs.map((c) => `
           <div class="hover-tooltip-row"><span class="hover-tooltip-key" style="color:${c.team.textColor};">${c.team.short}:</span><span class="hover-tooltip-val">${c.val}</span></div>
@@ -1415,7 +1404,6 @@ Universidad Católica,Fecha 30,2025-12-06,18:00,Unión La Calera,Estadio Claro A
         barCols.forEach((n) => n.classList.remove('is-active'));
         node.classList.add('is-active');
         if (e) showHoverTooltip(e, tipHtml);
-        updateSynInspector(factor, rank);
       };
 
       node.addEventListener('mouseenter', activate);
@@ -1427,7 +1415,6 @@ Universidad Católica,Fecha 30,2025-12-06,18:00,Unión La Calera,Estadio Claro A
 
     const firstCol = stageEl.querySelector('.podium-bar-col--1');
     if (firstCol) firstCol.classList.add('is-active');
-    updateSynInspector(rankedFactors[0], 1);
   }
 
   document.querySelectorAll('[data-synthesis-view]').forEach((btn) => {
@@ -1615,20 +1602,20 @@ Universidad Católica,Fecha 30,2025-12-06,18:00,Unión La Calera,Estadio Claro A
     'Colo-Colo': {
       cls: 'colo',
       shieldCls: '',
-      img: '/assets/escudo-colo.png',
-      fb: 'public/assets/escudo-colo.png'
+      img: './imagenes/colo-colo.jpeg',
+      fb: './imagenes/colo-colo.jpeg'
     },
     'Universidad de Chile': {
       cls: 'uch',
       shieldCls: 'podio-shield--uch',
-      img: '/assets/escudo-uch.png',
-      fb: 'public/assets/escudo-uch.png'
+      img: './imagenes/udechile.jpeg',
+      fb: './imagenes/udechile.jpeg'
     },
     'Universidad Católica': {
       cls: 'uc',
       shieldCls: '',
-      img: '/assets/escudo-uc.png',
-      fb: 'public/assets/escudo-uc.png'
+      img: './imagenes/uc.jpeg',
+      fb: './imagenes/uc.jpeg'
     }
   };
 
