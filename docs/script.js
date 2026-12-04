@@ -1602,20 +1602,20 @@ Universidad Católica,Fecha 30,2025-12-06,18:00,Unión La Calera,Estadio Claro A
     'Colo-Colo': {
       cls: 'colo',
       shieldCls: '',
-      img: './imagenes/colo-colo.jpeg',
-      fb: './imagenes/colo-colo.jpeg'
+      img: './imagenes/colo-colo.png',
+      fb: './imagenes/colo-colo.png'
     },
     'Universidad de Chile': {
       cls: 'uch',
       shieldCls: 'podio-shield--uch',
-      img: './imagenes/udechile.jpeg',
-      fb: './imagenes/udechile.jpeg'
+      img: './imagenes/udechile.png',
+      fb: './imagenes/udechile.png'
     },
     'Universidad Católica': {
       cls: 'uc',
       shieldCls: '',
-      img: './imagenes/uc.jpeg',
-      fb: './imagenes/uc.jpeg'
+      img: './imagenes/uc.png',
+      fb: './imagenes/uc.png'
     }
   };
 

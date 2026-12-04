@@ -1942,3 +1942,64 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   }
 }
 
+/* =========================================================
+   Títulos y párrafos centrados en toda la web
+   ========================================================= */
+.section-kicker { justify-content: center; }
+
+.section-heading,
+.programming-subtitle,
+.chronicle-title,
+.chronicle-subhead,
+.chart-title,
+.chart-meta,
+.podio-card-title,
+.podio-brief-note,
+.podio-analysis-note,
+.section-deck,
+.intro-context-box,
+.intro-context-lead,
+.chronicle-prose p,
+.opening-post-question,
+.opening-lead,
+.solitary-pero,
+.big-question,
+.hero-subtitle-sketch {
+  text-align: center;
+}
+
+/* Bloques de texto con ancho máximo: centrarlos en la página */
+.section-deck,
+.podio-analysis-note,
+.chronicle-block {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Cabeceras con título + botones: el texto ocupa todo el ancho y los botones se centran debajo */
+.toolbar-row {
+  justify-content: center;
+  text-align: center;
+}
+.toolbar-row > div:first-child:not(.segmented-group) {
+  flex: 1 1 100%;
+}
+.podio-card-top {
+  justify-content: center;
+  text-align: center;
+}
+
+/* Pie de página */
+.footer-inner,
+.footer-meta {
+  align-items: center;
+  text-align: center;
+}
+
+.chart-header {
+  justify-content: center;
+  text-align: center;
+}
+.podium-bar-tag {
+  text-align: center;
+}
